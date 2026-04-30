@@ -1,0 +1,7 @@
+interface:
+  display_name: "前端源码接口反查"
+  short_description: "按 router、Title/value-title、tab 文案反查 HZZB ei-view 页面模块接口并输出 Markdown。"
+  default_prompt: "使用 $api_code_auto 从 HZZB ei-view 前端源码中反查页面模块接口。优先运行 scripts/extract_frontend_page_apis.py，按模块 title 或 tab 文案输出接口清单；如果需要继续汇总，请使用 --append-combined 追加到 all_api_map.md；最终优先通过 D:/Auto_Testing/ai_skill_lib/API/api_doc_tool/index.html 生成 Markdown。"
+
+policy:
+  allow_implicit_invocation: true

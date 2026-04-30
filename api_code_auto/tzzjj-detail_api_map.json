@@ -1,0 +1,557 @@
+{
+  "scenario": "tzzjj-detail",
+  "title": "子基金详情接口清单",
+  "primary_module_name": "基金管理",
+  "notes": [
+    "页面入口来自 src/router 中的 /tzzjjDetail 路由，实际页面为 src/views/fundPlat/tzzjjDetail/index.vue。",
+    "一级模块固定归到基金管理；二级模块使用页面 Title/value-title 或 modalTitle 定位出的业务标题。",
+    "接口匹配仍以前端 @/api URL 能否在后端 controller 中找到为准，匹配不到后端的接口不输出。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/fundPlat/tzzjjDetail/index.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "基本信息",
+      "component_files": [
+        "src/views/fundPlat/zijijin/tzzjj/list/component/View.vue",
+        "src/views/fundPlat/zijijin/tzzjj/list/component/Modify.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "fundInfoSubList",
+          "method": "POST",
+          "url": "/fundInfo/subList",
+          "interface_name": "子基金列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/fundPlat/zijijin/tzzjj/list/component/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoList",
+          "method": "POST",
+          "url": "/fundInfo/list",
+          "interface_name": "基金信息列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 12,
+          "component_files": [
+            "src/views/fundPlat/zijijin/tzzjj/list/component/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveEntBaseInfo",
+          "method": "POST",
+          "url": "/BPI/FUND/saveEntBaseInfo",
+          "interface_name": "保存企业详细信息",
+          "module_name": "企查查-同步企业信息接口",
+          "api_file": "src/api/jincai/fundPlat/apiServer.js",
+          "api_line": 339,
+          "component_files": [
+            "src/views/fundPlat/zijijin/tzzjj/list/component/Modify.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "基金立项",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/lixiang/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/lixiang/View.vue",
+        "src/views/fundPlat/tzzjjDetail/components/lixiang/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/lixiang/print.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projAppInfoDetail",
+          "method": "GET",
+          "url": "/projAppInfo/detail/{param}",
+          "interface_name": "获取项目立项信息详情",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 106,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/lixiang/View.vue",
+            "src/views/fundPlat/tzzjjDetail/components/lixiang/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projAppInfoSave",
+          "method": "POST",
+          "url": "/projAppInfo/add",
+          "interface_name": "新增项目立项信息",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 97,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/lixiang/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "commTvoteMagDetails",
+          "method": "GET",
+          "url": "/commTvoteMag/detailsList",
+          "interface_name": "投票详情(多轮投票详情)",
+          "module_name": "投票接口",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 86,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/lixiang/print.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "基金尽调",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/jindiao/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/jindiao/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/jindiao/View.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "duediligencerptList",
+          "method": "POST",
+          "url": "/duediligencerpt/list",
+          "interface_name": "尽职调查报告列表",
+          "module_name": "尽职调查报告接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 114,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/jindiao/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "duediligencerptDelete",
+          "method": "DELETE",
+          "url": "/duediligencerpt/delete/{param}",
+          "interface_name": "删除尽职调查报告",
+          "module_name": "尽职调查报告接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 372,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/jindiao/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "duediligencerptSave",
+          "method": "POST",
+          "url": "/duediligencerpt/add",
+          "interface_name": "新增尽职调查报告",
+          "module_name": "尽职调查报告接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 355,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/jindiao/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "duediligencerptDetail",
+          "method": "GET",
+          "url": "/duediligencerpt/detail/{param}",
+          "interface_name": "获取尽职调查报告详情",
+          "module_name": "尽职调查报告接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 364,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/jindiao/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/jindiao/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "投资决策",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/tzjc/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzjc/View.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzjc/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzjc/print.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projAppInfoDetail",
+          "method": "GET",
+          "url": "/projAppInfo/detail/{param}",
+          "interface_name": "获取项目立项信息详情",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 106,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/View.vue",
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projDecisionDetail",
+          "method": "GET",
+          "url": "/projDecision/detail/{param}",
+          "interface_name": "获取决策表详情",
+          "module_name": "决策表接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 502,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/View.vue",
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projDecisionSave",
+          "method": "POST",
+          "url": "/projDecision/add",
+          "interface_name": "新增决策表",
+          "module_name": "决策表接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 493,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "commTvoteMagDetails",
+          "method": "GET",
+          "url": "/commTvoteMag/detailsList",
+          "interface_name": "投票详情(多轮投票详情)",
+          "module_name": "投票接口",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 86,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzjc/print.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "协议列表",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/xylb/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/xylb/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/xylb/View.vue",
+        "src/views/fundPlat/tzzjjDetail/components/xylb/print.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "contractFileList",
+          "method": "POST",
+          "url": "/contractFile/list",
+          "interface_name": "项目合同文件信息列表",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 518,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/xylb/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFileDelete",
+          "method": "DELETE",
+          "url": "/contractFile/delete/{param}",
+          "interface_name": "删除项目合同文件信息",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 536,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/xylb/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFileDetail",
+          "method": "GET",
+          "url": "/contractFile/detail/{param}",
+          "interface_name": "获取项目合同文件信息详情",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 544,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/xylb/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/xylb/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "投资资金支付",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/tzzjzf/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzzjzf/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzzjzf/View.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tzzjzf/print.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "paymentList",
+          "method": "POST",
+          "url": "/payment/list",
+          "interface_name": "投资支付表（四合一）列表",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 552,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzzjzf/index.vue",
+            "src/views/fundPlat/tzzjjDetail/components/tzzjzf/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentDelete",
+          "method": "DELETE",
+          "url": "/payment/delete/{param}",
+          "interface_name": "删除投资支付表（四合一）",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 570,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzzjzf/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentDetail",
+          "method": "GET",
+          "url": "/payment/detail/{param}",
+          "interface_name": "获取投资支付表（四合一）详情",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 578,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tzzjzf/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/tzzjzf/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "重大事项",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/zdsx/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/zdsx/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/zdsx/View.vue",
+        "src/views/fundPlat/tzzjjDetail/components/zdsx/print.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "threeMeetingList",
+          "method": "POST",
+          "url": "/threeMeeting/list",
+          "interface_name": "投资基金三会事项信息/重大事项列表",
+          "module_name": "投资基金三会事项信息/重大事项接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 593,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/zdsx/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "threeMeetingDelete",
+          "method": "DELETE",
+          "url": "/threeMeeting/delete/{param}",
+          "interface_name": "删除投资基金三会事项信息/重大事项",
+          "module_name": "投资基金三会事项信息/重大事项接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 611,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/zdsx/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "threeMeetingSave",
+          "method": "POST",
+          "url": "/threeMeeting/add",
+          "interface_name": "新增投资基金三会事项信息/重大事项",
+          "module_name": "投资基金三会事项信息/重大事项接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 602,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/zdsx/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "threeMeetingDetail",
+          "method": "GET",
+          "url": "/threeMeeting/detail/{param}",
+          "interface_name": "获取投资基金三会事项信息/重大事项详情",
+          "module_name": "投资基金三会事项信息/重大事项接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 619,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/zdsx/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/zdsx/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "定期报告",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/dqbg/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/dqbg/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/dqbg/View.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "epValueRptList",
+          "method": "GET",
+          "url": "/epValueRpt/list",
+          "interface_name": "定期分析报告分页",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 270,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/dqbg/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "epValueRptDelete",
+          "method": "POST",
+          "url": "/epValueRpt/delete/{param}",
+          "interface_name": "删除定期分析报告",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 288,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/dqbg/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "epValueRptSave",
+          "method": "POST",
+          "url": "/epValueRpt/add",
+          "interface_name": "保存定期分析报告",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 279,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/dqbg/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "epValueRptDetail",
+          "method": "GET",
+          "url": "/epValueRpt/detail/{param}",
+          "interface_name": "定期分析报告详细信息",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 296,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/dqbg/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/dqbg/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "退出记录",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/tcjl/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tcjl/Modify.vue",
+        "src/views/fundPlat/tzzjjDetail/components/tcjl/View.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "quitApplyList",
+          "method": "POST",
+          "url": "/quitApply/list",
+          "interface_name": "项目退出申请列表",
+          "module_name": "项目退出申请接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 627,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tcjl/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "quitApplyDelete",
+          "method": "DELETE",
+          "url": "/quitApply/delete/{param}",
+          "interface_name": "删除项目退出申请",
+          "module_name": "项目退出申请接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 645,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tcjl/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "quitApplySave",
+          "method": "POST",
+          "url": "/quitApply/add",
+          "interface_name": "新增项目退出申请",
+          "module_name": "项目退出申请接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 636,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tcjl/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "quitApplyDetail",
+          "method": "GET",
+          "url": "/quitApply/detail/{param}",
+          "interface_name": "获取项目退出申请详情",
+          "module_name": "项目退出申请接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 653,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/tcjl/Modify.vue",
+            "src/views/fundPlat/tzzjjDetail/components/tcjl/View.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "文件库",
+      "component_files": [
+        "src/views/fundPlat/zijijin/tzzjj/list/component/baseChangeRecord.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "recordList",
+          "method": "POST",
+          "url": "/handleRecord/list",
+          "interface_name": "变更记录列表",
+          "module_name": "历史记录接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 309,
+          "component_files": [
+            "src/views/fundPlat/zijijin/tzzjj/list/component/baseChangeRecord.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    }
+  ]
+}

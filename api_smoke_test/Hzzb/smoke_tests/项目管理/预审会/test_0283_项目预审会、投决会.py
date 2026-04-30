@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+"""
+自动生成的接口冒烟测试。
+
+接口：项目预审会、投决会
+方法：GET
+路径：/meetingDetail/projMeetingDetail?detailId=${detailId}&inveId=${inveId
+来源：未记录
+"""
+
+from pathlib import Path
+import sys
+
+
+for parent in Path(__file__).resolve().parents:
+    if (parent / "smoke_client.py").exists():
+        sys.path.insert(0, str(parent))
+        break
+
+from smoke_client import run_smoke
+
+
+CASE = {'name': '项目预审会、投决会',
+ 'method': 'GET',
+ 'path': '/meetingDetail/projMeetingDetail?detailId=${detailId}&inveId=${inveId',
+ 'description': '预审会',
+ 'function': '',
+ 'api_file': '',
+ 'component': '',
+ 'tags': ['投前管理详情', '预审会'],
+ 'source': 'all_api_map.md',
+ 'doc_line': 1776,
+ 'destructive': False,
+ 'body': {}}
+
+
+def test_get_meetingdetail_projmeetingdetail_detailid_detailid_inveid_inveid():
+    run_smoke(CASE)

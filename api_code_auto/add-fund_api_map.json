@@ -1,0 +1,250 @@
+{
+  "scenario": "add-fund",
+  "title": "新增基金接口清单",
+  "primary_module_name": "基金管理",
+  "notes": [
+    "按固定链路追踪：router/FundManage -> entryPage.vue -> holdFund(index.vue) -> AddDialog -> FormPage。",
+    "新增基金场景默认额外下钻 AddDialog 直接引用的本地表单组件一层。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/fundPlat/mujijin/entryPage.vue",
+    "src/views/fundPlat/mujijin/index.vue",
+    "src/views/fundPlat/mujijin/component/addFund/AddDialog.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "新增基金",
+      "component_files": [
+        "src/views/fundPlat/mujijin/component/addFund/AddDialog.vue",
+        "src/views/fundPlat/mujijin/component/addFund/FormPage.vue",
+        "src/views/fundPlat/mujijin/component/addFund/Select.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "fundInfoSave",
+          "method": "POST",
+          "url": "/fundInfo/add",
+          "interface_name": "新增基金信息",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 71,
+          "component_files": [
+            "src/views/fundPlat/mujijin/component/addFund/AddDialog.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoList",
+          "method": "POST",
+          "url": "/fundInfo/list",
+          "interface_name": "基金信息列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 12,
+          "component_files": [
+            "src/views/fundPlat/mujijin/component/addFund/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projfunderList",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 63,
+          "component_files": [
+            "src/views/fundPlat/mujijin/component/addFund/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoList",
+          "method": "POST",
+          "url": "/fundMcInfoList",
+          "interface_name": "基金管理人列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 20,
+          "component_files": [
+            "src/views/fundPlat/mujijin/component/addFund/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "基金管理人",
+      "component_files": [
+        "src/views/fundPlat/mujijin/component/addFund/AddDialog.vue",
+        "src/views/fundPlat/mujijin/component/addFund/FormPage.vue",
+        "src/views/fundPlat/mujijin/component/addFund/Select.vue",
+        "src/api/ei-web/McInfo.js",
+        "src/api/ei-web/fundDetail.js",
+        "src/api/ei-web/projPart.js",
+        "src/api/jincai/apiServer.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "fundMcInfoAdd",
+          "method": "POST",
+          "url": "/fundMcInfo/add",
+          "interface_name": "基金管理人新增",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 4,
+          "component_files": [
+            "src/api/ei-web/McInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcCheck",
+          "method": "POST",
+          "url": "/fundMc/check",
+          "interface_name": "检查管理人人是否存在",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 11,
+          "component_files": [
+            "src/api/ei-web/McInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoList",
+          "method": "POST",
+          "url": "/fundMcInfoList",
+          "interface_name": "基金管理人列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 20,
+          "component_files": [
+            "src/api/ei-web/McInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoUpdate",
+          "method": "POST",
+          "url": "/fundMcInfo/update",
+          "interface_name": "基金管理人编辑",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 43,
+          "component_files": [
+            "src/api/ei-web/McInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoDetail",
+          "method": "GET",
+          "url": "/fundMcInfo/detail",
+          "interface_name": "基金管理人详情",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 52,
+          "component_files": [
+            "src/api/ei-web/McInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "manageList",
+          "method": "POST",
+          "url": "/manageTeam/list",
+          "interface_name": "列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 368,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "manageAdd",
+          "method": "POST",
+          "url": "/manageTeam/add",
+          "interface_name": "新增",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 376,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "manageDetail",
+          "method": "GET",
+          "url": "/manageTeam/detail/{param}",
+          "interface_name": "获取详情",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 384,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "manageDelete",
+          "method": "DELETE",
+          "url": "/manageTeam/delete/{param}",
+          "interface_name": "删除",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 391,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projObjectList",
+          "method": "GET",
+          "url": "/fundMc/projObjectList",
+          "interface_name": "企业获取项目列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1069,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoList",
+          "method": "GET",
+          "url": "/fundMcInfoList",
+          "interface_name": "基金管理人列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/jincai/apiServer.js",
+          "api_line": 213,
+          "component_files": [
+            "src/api/jincai/apiServer.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "scenario": "pre-project",
+  "title": "PreProject 接口清单",
+  "primary_module_name": "项目管理",
+  "notes": [
+    "入口页来自 routerMap 里的 PreProject -> ResourcePool/index。",
+    "页面本身没有 Title/value-title；一级模块归到项目管理，二级模块使用路由/页面定位名 PreProject。",
+    "接口统计范围为入口页自身，以及模板里实际启用、且位于 src/views 下的直接 import 组件。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/ResourcePool/index.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "PreProject",
+      "component_files": [
+        "src/views/ResourcePool/index.vue",
+        "src/views/ResourcePool/components/FilterBox.vue",
+        "src/views/ResourcePool/components/DialogueForm.vue",
+        "src/views/ResourcePool/components/ProjectList.vue",
+        "src/views/ResourcePool/components/FormPage.vue",
+        "src/views/ResourcePool/components/AppcationList.vue",
+        "src/views/ResourcePool/components/ProjectStock.vue",
+        "src/views/ResourcePool/components/detail.vue",
+        "src/views/ResourcePool/components/trackRecord/trackForm.vue",
+        "src/views/ResourcePool/components/trackRecord/list.vue",
+        "src/views/ResourcePool/components/processDialog.vue",
+        "src/views/ResourcePool/components/trackRecord/components/update.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "resourceListExport",
+          "method": "POST",
+          "url": "/back/resourceListExport",
+          "interface_name": "资源池列表导出",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 77,
+          "component_files": [
+            "src/views/ResourcePool/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addResouce",
+          "method": "POST",
+          "url": "/back/addResouce",
+          "interface_name": "新增资源池",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 155,
+          "component_files": [
+            "src/views/ResourcePool/components/DialogueForm.vue"
+          ],
+          "modal_title": "新增资源池"
+        },
+        {
+          "function_name": "detailReturnProj",
+          "method": "GET",
+          "url": "/back/detail",
+          "interface_name": "获取项目返投信息表详情",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/reinvestment.js",
+          "api_line": 37,
+          "component_files": [
+            "src/views/ResourcePool/components/DialogueForm.vue",
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": "编辑资源池"
+        },
+        {
+          "function_name": "deleteProject",
+          "method": "DELETE",
+          "url": "/proj/deletePool/{param}",
+          "interface_name": "删除资源池",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 19,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getStockInfo",
+          "method": "GET",
+          "url": "/proj/companyInfo/{param}",
+          "interface_name": "获取入库申请企业信息",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 26,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getResourceList",
+          "method": "POST",
+          "url": "/proj/applyList",
+          "interface_name": "资源池申请列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 122,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "BackListData",
+          "method": "POST",
+          "url": "/back/resourceList",
+          "interface_name": "资源池列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 148,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deletePool",
+          "method": "DELETE",
+          "url": "/back/deletePool/{param}",
+          "interface_name": "资源池删除",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 162,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addPoolApply",
+          "method": "POST",
+          "url": "/back/addPoolApply",
+          "interface_name": "资源池入库申请",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 182,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectList.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "innovateFund",
+          "method": "POST",
+          "url": "/back/innovateFund",
+          "interface_name": "项目出资主体列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 168,
+          "component_files": [
+            "src/views/ResourcePool/components/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "notInHZList",
+          "method": "POST",
+          "url": "/proj/notInHZList",
+          "interface_name": "不属于杭州市内的项目",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 10,
+          "component_files": [
+            "src/views/ResourcePool/components/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "sumInvestAmount",
+          "method": "GET",
+          "url": "/projDecision/sumInvestAmount",
+          "interface_name": "累计已投金额",
+          "module_name": "决策表接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 77,
+          "component_files": [
+            "src/views/ResourcePool/components/FormPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/ResourcePool/components/ProjectStock.vue",
+            "src/views/ResourcePool/components/detail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getIndustryInfo",
+          "method": "GET",
+          "url": "/commtGics/selectGicsListInfo",
+          "interface_name": "获取所属行业",
+          "module_name": "所属行业口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 58,
+          "component_files": [
+            "src/views/ResourcePool/components/detail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackDel",
+          "method": "DELETE",
+          "url": "/track/delete",
+          "interface_name": "删除基金走访/项目跟踪接口",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 368,
+          "component_files": [
+            "src/views/ResourcePool/components/trackRecord/trackForm.vue",
+            "src/views/ResourcePool/components/trackRecord/list.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackProjList",
+          "method": "POST",
+          "url": "/track/synergyProjList",
+          "interface_name": "项目跟踪",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 332,
+          "component_files": [
+            "src/views/ResourcePool/components/trackRecord/list.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoDetail",
+          "method": "GET",
+          "url": "/proj/detail/{param}",
+          "interface_name": "获取项目详情",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 62,
+          "component_files": [
+            "src/views/ResourcePool/components/processDialog.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackAdd",
+          "method": "POST",
+          "url": "/track/add",
+          "interface_name": "新增基金走访/项目跟踪、资源池走访",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 341,
+          "component_files": [
+            "src/views/ResourcePool/components/trackRecord/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackUpdate",
+          "method": "POST",
+          "url": "/track/update",
+          "interface_name": "修改基金走访/项目跟踪接口",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 350,
+          "component_files": [
+            "src/views/ResourcePool/components/trackRecord/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackDetail",
+          "method": "GET",
+          "url": "/track/detail",
+          "interface_name": "获取基金走访/项目跟踪接口详情",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 359,
+          "component_files": [
+            "src/views/ResourcePool/components/trackRecord/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+POST /fundInfo/add 基金管理 新增基金 新增基金信息
+POST /fundInfo/list 基金管理 新增基金 基金信息列表
+POST /proj/funderList 基金管理 新增基金 项目出资主体列表
+POST /fundMcInfoList 基金管理 新增基金 基金管理人列表
+GET /projectPC/getInveIds 基金管理 新增基金 根据管理平台，get出资主体
+POST /fundMcInfo/add 基金管理 基金管理人 基金管理人新增
+POST /fundMc/check 基金管理 基金管理人 检查管理人人是否存在
+POST /fundMcInfoList 基金管理 基金管理人 基金管理人列表
+POST /fundMcInfo/update 基金管理 基金管理人 基金管理人编辑
+GET /fundMcInfo/detail 基金管理 基金管理人 基金管理人详情
+POST /manageTeam/list 基金管理 基金管理人 列表
+POST /manageTeam/add 基金管理 基金管理人 新增
+GET /manageTeam/detail/{param} 基金管理 基金管理人 获取详情
+DELETE /manageTeam/delete/{param} 基金管理 基金管理人 删除
+GET /fundMc/projObjectList 基金管理 基金管理人 企业获取项目列表
+GET /fundMcInfoList 基金管理 基金管理人 基金管理人列表

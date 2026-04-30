@@ -1,0 +1,1633 @@
+{
+  "scenario": "business-detail",
+  "title": "投后管理详情接口清单",
+  "primary_module_name": "投后管理",
+  "notes": [
+    "页面入口来自 src/router 中的 /businessDetail 路由，实际页面为 src/views/businessView/index.vue。",
+    "一级模块归到投后管理；二级模块使用页面 Title/value-title。",
+    "仅统计标题模块下实际启用、且位于 src/views 下的组件文件里直接 import 的 src/api 接口，支持 @/api 和解析到 src/api 的相对路径导入。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/businessView/index.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "企业基本信息",
+      "component_files": [
+        "src/views/businessView/detail/base-detail.vue",
+        "src/api/ei-web/common.js",
+        "src/api/ei-web/fundDetail.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/businessView/detail/base-detail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getIndustryInfo",
+          "method": "GET",
+          "url": "/commtGics/selectGicsListInfo",
+          "interface_name": "获取所属行业",
+          "module_name": "所属行业口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 58,
+          "component_files": [
+            "src/views/businessView/detail/base-detail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "entInfoByEntId",
+          "method": "GET",
+          "url": "/entBaseInfo/entInfoByEntId/{param}",
+          "interface_name": "获取企业基本信息",
+          "module_name": "企业信息接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 300,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "财务信息",
+      "component_files": [
+        "src/views/businessView/financeInfo/index.vue",
+        "src/views/businessView/financeInfo/components/formPage.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "deleteEnteMFinaInfoNew",
+          "method": "GET",
+          "url": "/enteMFina/deleteEnteMFinaInfo",
+          "interface_name": "财务删除",
+          "module_name": "股权投",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 683,
+          "component_files": [
+            "src/views/businessView/financeInfo/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "enteMFinaInfoListNew",
+          "method": "POST",
+          "url": "/enteMFina/enteMFinaInfoList",
+          "interface_name": "财务列表",
+          "module_name": "股权投",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 698,
+          "component_files": [
+            "src/views/businessView/financeInfo/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addEnteMFinaInfoNew",
+          "method": "POST",
+          "url": "/enteMFina/addEnteMFinaInfo",
+          "interface_name": "财务新增",
+          "module_name": "股权投",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 660,
+          "component_files": [
+            "src/views/businessView/financeInfo/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "updateEnteMFinaInfoNew",
+          "method": "POST",
+          "url": "/enteMFina/updateEnteMFinaInfo",
+          "interface_name": "财务更新",
+          "module_name": "股权投",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 668,
+          "component_files": [
+            "src/views/businessView/financeInfo/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundEnteMFinaInfoDetailNew",
+          "method": "GET",
+          "url": "/enteMFina/fundEnteMFinaInfo/detail/{param}",
+          "interface_name": "财务详情",
+          "module_name": "股权投",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 676,
+          "component_files": [
+            "src/views/businessView/financeInfo/components/formPage.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目走访",
+      "component_files": [
+        "src/views/businessView/projVisit/index.vue",
+        "src/views/businessView/projVisit/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "trackList",
+          "method": "POST",
+          "url": "/track/list",
+          "interface_name": "基金走访",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 324,
+          "component_files": [
+            "src/views/businessView/projVisit/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackDel",
+          "method": "DELETE",
+          "url": "/track/delete",
+          "interface_name": "删除基金走访/项目跟踪接口",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 368,
+          "component_files": [
+            "src/views/businessView/projVisit/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackAdd",
+          "method": "POST",
+          "url": "/track/add",
+          "interface_name": "新增基金走访/项目跟踪、资源池走访",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 341,
+          "component_files": [
+            "src/views/businessView/projVisit/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackUpdate",
+          "method": "POST",
+          "url": "/track/update",
+          "interface_name": "修改基金走访/项目跟踪接口",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 350,
+          "component_files": [
+            "src/views/businessView/projVisit/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "trackDetail",
+          "method": "GET",
+          "url": "/track/detail",
+          "interface_name": "获取基金走访/项目跟踪接口详情",
+          "module_name": "基金走访/项目跟踪接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 359,
+          "component_files": [
+            "src/views/businessView/projVisit/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目进展",
+      "component_files": [
+        "src/views/businessView/projProcess/index.vue",
+        "src/views/businessView/activitiesProgress/index.vue",
+        "src/views/businessView/projProcess/personS.vue",
+        "src/views/businessView/activitiesProgress/components/quillEditora.vue",
+        "src/views/businessView/activitiesProgress/components/listView.vue",
+        "src/views/businessView/activitiesProgress/components/editText.vue",
+        "src/views/businessView/milestone/index.vue",
+        "src/views/businessView/milestone/components/update.vue",
+        "src/api/ei-web/businessView.js",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projProcessList",
+          "method": "GET",
+          "url": "/projectdebriefing/list",
+          "interface_name": "任务执行情况列表",
+          "module_name": "任务执行情况接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1835,
+          "component_files": [
+            "src/views/businessView/projProcess/personS.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projProcessAdd",
+          "method": "POST",
+          "url": "/projectdebriefing/add",
+          "interface_name": "新增",
+          "module_name": "任务执行情况接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1844,
+          "component_files": [
+            "src/views/businessView/projProcess/personS.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projProcessDel",
+          "method": "DELETE",
+          "url": "/projectdebriefing/delete/{param}",
+          "interface_name": "删除",
+          "module_name": "任务执行情况接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1860,
+          "component_files": [
+            "src/views/businessView/projProcess/personS.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projectProgressList",
+          "method": "POST",
+          "url": "/projectProgress/list",
+          "interface_name": "项目进展列表",
+          "module_name": "项目进展相关接口",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 44,
+          "component_files": [
+            "src/views/businessView/activitiesProgress/components/listView.vue",
+            "src/api/ei-web/businessView.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "milestoneList",
+          "method": "POST",
+          "url": "/mileStone/list",
+          "interface_name": "项目里程碑事件表列表",
+          "module_name": "项目里程碑事件表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/businessView/milestone/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "milestoneDelete",
+          "method": "DELETE",
+          "url": "/mileStone/delete/{param}",
+          "interface_name": "删除项目里程碑事件表",
+          "module_name": "项目里程碑事件表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 66,
+          "component_files": [
+            "src/views/businessView/milestone/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterFunderContributor",
+          "method": "GET",
+          "url": "/afterFunder/contributor",
+          "interface_name": "投后出资主体列表",
+          "module_name": "接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 89,
+          "component_files": [
+            "src/views/businessView/milestone/index.vue",
+            "src/views/businessView/milestone/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "milestoneAdd",
+          "method": "POST",
+          "url": "/mileStone/add",
+          "interface_name": "新增项目里程碑事件表",
+          "module_name": "项目里程碑事件表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 51,
+          "component_files": [
+            "src/views/businessView/milestone/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "milestoneDetail",
+          "method": "GET",
+          "url": "/mileStone/detail/{param}",
+          "interface_name": "获取项目里程碑事件表详情",
+          "module_name": "项目里程碑事件表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 59,
+          "component_files": [
+            "src/views/businessView/milestone/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "后续融资管理",
+      "component_files": [
+        "src/views/businessView/Subsequentfinancing/index.vue",
+        "src/views/businessView/Subsequentfinancing/components/update.vue",
+        "src/views/businessView/Subsequentfinancing/components/updatedetail.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "followupFinancingfollowupFinancingList",
+          "method": "POST",
+          "url": "/followupFinancing/followupFinancingList",
+          "interface_name": "获取后续融资列表",
+          "module_name": "后续融资相关接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 284,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "followupFinancingdelete",
+          "method": "GET",
+          "url": "/followupFinancing/delete",
+          "interface_name": "删除信息",
+          "module_name": "后续融资相关接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 444,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterFunderContributor",
+          "method": "GET",
+          "url": "/afterFunder/contributor",
+          "interface_name": "投后出资主体列表",
+          "module_name": "接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 89,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "followupFinancingdetail",
+          "method": "GET",
+          "url": "/followupFinancing/detail/{param}",
+          "interface_name": "详细信息",
+          "module_name": "后续融资相关接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1302,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/components/update.vue",
+            "src/views/businessView/Subsequentfinancing/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "followupFinancingsave",
+          "method": "POST",
+          "url": "/followupFinancing/save",
+          "interface_name": "保存后续融资",
+          "module_name": "后续融资相关接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1352,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/components/update.vue",
+            "src/views/businessView/Subsequentfinancing/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projfunderList",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 63,
+          "component_files": [
+            "src/views/businessView/Subsequentfinancing/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "委派人员管理",
+      "component_files": [
+        "src/views/businessView/personnelAssignment/index.vue",
+        "src/views/businessView/personnelAssignment/components/update.vue",
+        "src/api/ei-web/common.js",
+        "src/api/ei-web/projPart.js",
+        "src/api/zijijin/index.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "dispatchDelete",
+          "method": "DELETE",
+          "url": "/dispatch/delete/{param}",
+          "interface_name": "删除人员委派数据表",
+          "module_name": "人员委派数据表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 21,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "dispatchList",
+          "method": "GET",
+          "url": "/dispatch/list",
+          "interface_name": "人员委派数据表列表",
+          "module_name": "人员委派数据表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 28,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "dispatchDetail",
+          "method": "GET",
+          "url": "/dispatch/detail/{param}",
+          "interface_name": "获取人员委派数据表详情",
+          "module_name": "人员委派数据表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 36,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/index.vue",
+            "src/views/businessView/personnelAssignment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoList",
+          "method": "POST",
+          "url": "/fundMcInfoList",
+          "interface_name": "基金管理人列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 20,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "dispatchAdd",
+          "method": "POST",
+          "url": "/dispatch/add",
+          "interface_name": "新增人员委派数据表",
+          "module_name": "人员委派数据表接口",
+          "api_file": "src/api/ei-web/personnelAssignment.js",
+          "api_line": 4,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "allFundList",
+          "method": "POST",
+          "url": "/fundInfo/allFundList",
+          "interface_name": "基金信息列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 21,
+          "component_files": [
+            "src/views/businessView/personnelAssignment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterVotedetailMc",
+          "method": "GET",
+          "url": "/afterVote/detailMc/{param}",
+          "interface_name": "获取详情",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 231,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterVoteaddMc",
+          "method": "POST",
+          "url": "/afterVote/addMc",
+          "interface_name": "新增",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1426,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterVotelistMc",
+          "method": "POST",
+          "url": "/afterVote/listMc",
+          "interface_name": "下属公司流程列表",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 347,
+          "component_files": [
+            "src/api/zijijin/index.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "投后表决事项",
+      "component_files": [
+        "src/views/businessView/projAfterVote/index.vue",
+        "src/views/businessView/afterVote/index.vue",
+        "src/views/businessView/projAfterVote/voteForm.vue",
+        "src/views/businessView/afterVote/voteFormdetail.vue",
+        "src/views/businessView/afterVote/voteForm.vue",
+        "src/views/businessView/afterVote/unVoteForm.vue",
+        "src/views/businessView/afterVote/freedback.vue",
+        "src/api/ei-web/afterVote.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "afterList",
+          "method": "POST",
+          "url": "/afterVote/afterList",
+          "interface_name": "列表",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 10,
+          "component_files": [
+            "src/views/businessView/projAfterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addProjAfterVote",
+          "method": "POST",
+          "url": "/afterVote/addProjAfterVote",
+          "interface_name": "基金-投后表决事项新增、编辑",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 41,
+          "component_files": [
+            "src/views/businessView/projAfterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterVoteDetail",
+          "method": "GET",
+          "url": "/afterVote/afterVoteDetail/{param}",
+          "interface_name": "投后表决事项",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 61,
+          "component_files": [
+            "src/views/businessView/projAfterVote/index.vue",
+            "src/views/businessView/projAfterVote/voteForm.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundDelete",
+          "method": "DELETE",
+          "url": "/afterVote/fundDelete/{param}",
+          "interface_name": "删除",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 73,
+          "component_files": [
+            "src/views/businessView/projAfterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "list",
+          "method": "POST",
+          "url": "/afterVote/list",
+          "interface_name": "列表",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 3,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "add",
+          "method": "POST",
+          "url": "/afterVote/add",
+          "interface_name": "新增",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 18,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detail",
+          "method": "GET",
+          "url": "/afterVote/detail/{param}",
+          "interface_name": "获取详情",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 48,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue",
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "del",
+          "method": "DELETE",
+          "url": "/afterVote/delete/{param}",
+          "interface_name": "删除",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 67,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detailByEnts",
+          "method": "GET",
+          "url": "/dispatch/detailByEnts",
+          "interface_name": "获取投资协议数据表_我方投资金额累加_自有投资金额累加",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 88,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue",
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projObjectList",
+          "method": "GET",
+          "url": "/fundMc/projObjectList",
+          "interface_name": "企业获取项目列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1069,
+          "component_files": [
+            "src/views/businessView/afterVote/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundSealPage",
+          "method": "GET",
+          "url": "/fundSeal/page",
+          "interface_name": "用印申请表列表",
+          "module_name": "用印申请表接口",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 104,
+          "component_files": [
+            "src/views/businessView/projAfterVote/voteForm.vue",
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInitAfter",
+          "method": "GET",
+          "url": "/proj/init",
+          "interface_name": "基金投后表决事项",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 119,
+          "component_files": [
+            "src/views/businessView/projAfterVote/voteForm.vue",
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "preProjList",
+          "method": "POST",
+          "url": "/back/preProjList",
+          "interface_name": "投前项目列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/businessView/projAfterVote/voteForm.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projlistForInvestor",
+          "method": "GET",
+          "url": "/proj/listForInvestor",
+          "interface_name": "项目企业维度顶部项目信息列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 18,
+          "component_files": [
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoAfter",
+          "method": "GET",
+          "url": "/proj/initAfter",
+          "interface_name": "投后信息初始化",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 76,
+          "component_files": [
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterFunderlist",
+          "method": "POST",
+          "url": "/afterFunder/list",
+          "interface_name": "投后出资主体列表",
+          "module_name": "接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 82,
+          "component_files": [
+            "src/views/businessView/afterVote/voteFormdetail.vue",
+            "src/views/businessView/afterVote/voteForm.vue",
+            "src/views/businessView/afterVote/unVoteForm.vue",
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailresultFeedBack",
+          "method": "POST",
+          "url": "/meetingDetail/resultFeedBack",
+          "interface_name": "基金投资决策结果反馈",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 237,
+          "component_files": [
+            "src/views/businessView/afterVote/freedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAfterVote",
+          "method": "POST",
+          "url": "/afterVote/addAfterVote",
+          "interface_name": "基金-投后表决事项新增、编辑",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 25,
+          "component_files": [
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "updateVote",
+          "method": "POST",
+          "url": "/afterVote/updateVote",
+          "interface_name": "投后表决流程中修改数据",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 33,
+          "component_files": [
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterDetail",
+          "method": "GET",
+          "url": "/afterVote/fundDetail/{param}",
+          "interface_name": "基金-投后投委会详情",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 54,
+          "component_files": [
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInitAfter",
+          "method": "GET",
+          "url": "/fund/initAfter",
+          "interface_name": "基金投后表决事项",
+          "module_name": "投后表决事项",
+          "api_file": "src/api/ei-web/afterVote.js",
+          "api_line": 111,
+          "component_files": [
+            "src/api/ei-web/afterVote.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "我方定期估值",
+      "component_files": [
+        "src/views/businessView/valuation/valuationPage.vue",
+        "src/views/businessView/valuation/components/formPage.vue",
+        "src/api/ei-web/fundDetail.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "objectValuationPage",
+          "method": "GET",
+          "url": "/projValuation/objectValuationList",
+          "interface_name": "投后列表",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 132,
+          "component_files": [
+            "src/views/businessView/valuation/valuationPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projValuationDel",
+          "method": "DELETE",
+          "url": "/projValuation/delete/{param}",
+          "interface_name": "定期估值删除",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 140,
+          "component_files": [
+            "src/views/businessView/valuation/valuationPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getAfterInitInfo",
+          "method": "GET",
+          "url": "/projValuation/projReceiptQuit/getAfterInitInfo",
+          "interface_name": "内部项目回收款详情",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 154,
+          "component_files": [
+            "src/views/businessView/valuation/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projValuationAdd",
+          "method": "POST",
+          "url": "/projValuation/add",
+          "interface_name": "新增项目估值接口",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 161,
+          "component_files": [
+            "src/views/businessView/valuation/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projValuationUpdate",
+          "method": "POST",
+          "url": "/projValuation/update/{param}",
+          "interface_name": "修改",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 168,
+          "component_files": [
+            "src/views/businessView/valuation/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projValuationDetail",
+          "method": "GET",
+          "url": "/projValuation/detainfo/{param}",
+          "interface_name": "详情",
+          "module_name": "项目估值接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 175,
+          "component_files": [
+            "src/views/businessView/valuation/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "followupFinancingfollowupFinancingList",
+          "method": "POST",
+          "url": "/followupFinancing/followupFinancingList",
+          "interface_name": "获取后续融资列表",
+          "module_name": "后续融资相关接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 284,
+          "component_files": [
+            "src/views/businessView/valuation/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundAnalysisReportList",
+          "method": "GET",
+          "url": "/fundAnalysisReportList",
+          "interface_name": "基金定期报告列表",
+          "module_name": "基金定期报告接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 161,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "定期报告",
+      "component_files": [
+        "src/views/businessView/report/reportPage.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "epValuRptList",
+          "method": "GET",
+          "url": "/epValueRpt/list",
+          "interface_name": "定期分析报告分页",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 181,
+          "component_files": [
+            "src/views/businessView/report/reportPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveEpValuRptInfo",
+          "method": "POST",
+          "url": "/epValueRpt/add",
+          "interface_name": "保存定期分析报告",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 188,
+          "component_files": [
+            "src/views/businessView/report/reportPage.vue"
+          ],
+          "modal_title": "新增定期报告"
+        },
+        {
+          "function_name": "deleteEpValuRpt",
+          "method": "POST",
+          "url": "/epValueRpt/delete/{param}",
+          "interface_name": "删除定期分析报告",
+          "module_name": "定期分析报告相关接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 195,
+          "component_files": [
+            "src/views/businessView/report/reportPage.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目回收款",
+      "component_files": [
+        "src/views/businessView/reclaim/reclaimPage.vue",
+        "src/views/businessView/reclaim/components/formPage.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projRecoveryList",
+          "method": "POST",
+          "url": "/projReceiptQuit/projRecoveryList",
+          "interface_name": "退出执行列表",
+          "module_name": "退出执行接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 91,
+          "component_files": [
+            "src/views/businessView/reclaim/reclaimPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "delProjRecovery",
+          "method": "GET",
+          "url": "/projReceiptQuit/delete/{param}",
+          "interface_name": "根据url的id来删除退出执行详细信息",
+          "module_name": "退出执行接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 111,
+          "component_files": [
+            "src/views/businessView/reclaim/reclaimPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "sumAmount",
+          "method": "GET",
+          "url": "/projReceiptQuit/sumAmount",
+          "interface_name": "金额合计",
+          "module_name": "退出执行接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 118,
+          "component_files": [
+            "src/views/businessView/reclaim/reclaimPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "preProjList",
+          "method": "POST",
+          "url": "/back/preProjList",
+          "interface_name": "投前项目列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/businessView/reclaim/reclaimPage.vue",
+            "src/views/businessView/reclaim/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getSumActualAmount",
+          "method": "GET",
+          "url": "/payment/getSumActualAmount",
+          "interface_name": "我方本期实缴金额合计",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 84,
+          "component_files": [
+            "src/views/businessView/reclaim/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addProjRecovery",
+          "method": "POST",
+          "url": "/projReceiptQuit/addProjRecovery",
+          "interface_name": "外部新增项目回收款",
+          "module_name": "退出执行接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 98,
+          "component_files": [
+            "src/views/businessView/reclaim/components/formPage.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getProjRecoveryDetail",
+          "method": "GET",
+          "url": "/projReceiptQuit/getProjRecoveryDetail/{param}",
+          "interface_name": "外部项目回收款详情",
+          "module_name": "退出执行接口",
+          "api_file": "src/api/ei-web/externalProj.js",
+          "api_line": 105,
+          "component_files": [
+            "src/views/businessView/reclaim/components/formPage.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "人才引进情况",
+      "component_files": [
+        "src/views/businessView/attract/index.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "personList",
+          "method": "POST",
+          "url": "/person/list",
+          "interface_name": "人才引进数据表列表",
+          "module_name": "人才引进数据表接口",
+          "api_file": "src/api/ei-web/reinvestment.js",
+          "api_line": 75,
+          "component_files": [
+            "src/views/businessView/attract/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "personAdd",
+          "method": "POST",
+          "url": "/person/add",
+          "interface_name": "新增人才引进数据表",
+          "module_name": "人才引进数据表接口",
+          "api_file": "src/api/ei-web/reinvestment.js",
+          "api_line": 82,
+          "component_files": [
+            "src/views/businessView/attract/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "personDel",
+          "method": "DELETE",
+          "url": "/person/delete/{param}",
+          "interface_name": "删除人才引进数据表",
+          "module_name": "人才引进数据表接口",
+          "api_file": "src/api/ei-web/reinvestment.js",
+          "api_line": 89,
+          "component_files": [
+            "src/views/businessView/attract/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "preProjList",
+          "method": "POST",
+          "url": "/back/preProjList",
+          "interface_name": "投前项目列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/businessView/attract/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "盈利预测",
+      "component_files": [
+        "src/views/businessView/postInvestmentResearch/index.vue",
+        "src/views/businessView/postInvestmentResearch/components/beforeInve.vue",
+        "src/views/businessView/postInvestmentResearch/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projAfterResearchList",
+          "method": "GET",
+          "url": "/projAfterResearch/list",
+          "interface_name": "盈利预测列表",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 927,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteProjAfterResearch",
+          "method": "DELETE",
+          "url": "/projAfterResearch/delete",
+          "interface_name": "删除盈利预测列表盈利预测",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 953,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projAfterResearchCheck",
+          "method": "GET",
+          "url": "/projAfterResearch/check/{param}",
+          "interface_name": "根据企业id判断是否存在预测信息",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 968,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addProjAfterResearch",
+          "method": "POST",
+          "url": "/projAfterResearch/add",
+          "interface_name": "新增盈利预测列表盈利预测",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 936,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/components/beforeInve.vue",
+            "src/views/businessView/postInvestmentResearch/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "updateProjAfterResearch",
+          "method": "POST",
+          "url": "/projAfterResearch/update",
+          "interface_name": "修改盈利预测列表盈利预测",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 945,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/components/beforeInve.vue",
+            "src/views/businessView/postInvestmentResearch/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detailProjAfterResearch",
+          "method": "GET",
+          "url": "/projAfterResearch/detail/{param}",
+          "interface_name": "获取盈利预测列表盈利预测详情",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 960,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/components/beforeInve.vue",
+            "src/views/businessView/postInvestmentResearch/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projAfterBusinessIndicators",
+          "method": "GET",
+          "url": "/projAfterBusinessIndicators/list",
+          "interface_name": "投后调研-经营指标信息列表",
+          "module_name": "投后调研-经营指标信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 991,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/components/beforeInve.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projAfterResearchForecast",
+          "method": "GET",
+          "url": "/projAfterResearch/forecast/{param}",
+          "interface_name": "获取项目预测信息",
+          "module_name": "项目投后调研表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 976,
+          "component_files": [
+            "src/views/businessView/postInvestmentResearch/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "投后管理报告",
+      "component_files": [
+        "src/views/businessView/afterInvestment/index.vue",
+        "src/views/businessView/afterInvestment/voteForm.vue",
+        "src/api/ei-web/afterReport.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "afterReportList",
+          "method": "POST",
+          "url": "/afterReport/list",
+          "interface_name": "投后管理报告列表",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 22,
+          "component_files": [
+            "src/views/businessView/afterInvestment/index.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportAdd",
+          "method": "POST",
+          "url": "/afterReport/add",
+          "interface_name": "新增投后管理报告",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 48,
+          "component_files": [
+            "src/views/businessView/afterInvestment/index.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "sendNotice",
+          "method": "GET",
+          "url": "/afterReport/sendNotice",
+          "interface_name": "投后报告上次终版报告后发送知会",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 55,
+          "component_files": [
+            "src/views/businessView/afterInvestment/index.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportExportCompanyReport",
+          "method": "GET",
+          "url": "/afterReport/exportCompanyReport",
+          "interface_name": "导出企业投后管理报告",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 62,
+          "component_files": [
+            "src/views/businessView/afterInvestment/index.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportDelete",
+          "method": "DELETE",
+          "url": "/afterReport/delete/{param}",
+          "interface_name": "删除投后管理报告",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 72,
+          "component_files": [
+            "src/views/businessView/afterInvestment/index.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportDetail",
+          "method": "GET",
+          "url": "/afterReport/detail/{param}",
+          "interface_name": "获取投后管理报告详情",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 39,
+          "component_files": [
+            "src/views/businessView/afterInvestment/voteForm.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportGenerateCompany",
+          "method": "GET",
+          "url": "/afterReport/generateCompany",
+          "interface_name": "根据企业id  生成企业投后报告数据",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 81,
+          "component_files": [
+            "src/views/businessView/afterInvestment/voteForm.vue",
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "preProjList",
+          "method": "POST",
+          "url": "/back/preProjList",
+          "interface_name": "投前项目列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/businessView/afterInvestment/voteForm.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterReportGenerateFund",
+          "method": "GET",
+          "url": "/afterReport/generateFund/{param}",
+          "interface_name": "根据基金id获取基金投后报告",
+          "module_name": "投后管理报告接口",
+          "api_file": "src/api/ei-web/afterReport.js",
+          "api_line": 31,
+          "component_files": [
+            "src/api/ei-web/afterReport.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "协议执行情况",
+      "component_files": [
+        "src/views/businessView/projInveSituation/index.vue",
+        "src/views/businessView/projInveSituation/voteForm.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "contractOtherAfterlist",
+          "method": "GET",
+          "url": "/contractOther/afterlist",
+          "interface_name": "投资协议执行情况 -列表",
+          "module_name": "协议关键条款及协议执行情况",
+          "api_file": "src/api/ei-web/inveSituation.js",
+          "api_line": 13,
+          "component_files": [
+            "src/views/businessView/projInveSituation/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractOtherAdd",
+          "method": "POST",
+          "url": "/contractOther/add",
+          "interface_name": "新增协议关键条款及协议执行情况",
+          "module_name": "协议关键条款及协议执行情况",
+          "api_file": "src/api/ei-web/inveSituation.js",
+          "api_line": 21,
+          "component_files": [
+            "src/views/businessView/projInveSituation/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractOtherDel",
+          "method": "DELETE",
+          "url": "/contractOther/delete/{param}",
+          "interface_name": "删除协议关键条款",
+          "module_name": "协议关键条款及协议执行情况",
+          "api_file": "src/api/ei-web/inveSituation.js",
+          "api_line": 38,
+          "component_files": [
+            "src/views/businessView/projInveSituation/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractOtherDetail",
+          "method": "GET",
+          "url": "/contractOther/detail/{param}",
+          "interface_name": "获取详情",
+          "module_name": "协议关键条款及协议执行情况",
+          "api_file": "src/api/ei-web/inveSituation.js",
+          "api_line": 44,
+          "component_files": [
+            "src/views/businessView/projInveSituation/voteForm.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractOtherCheck",
+          "method": "POST",
+          "url": "/contractOther/check",
+          "interface_name": "检查出资人是否存在",
+          "module_name": "协议关键条款及协议执行情况",
+          "api_file": "src/api/ei-web/inveSituation.js",
+          "api_line": 51,
+          "component_files": [
+            "src/views/businessView/projInveSituation/voteForm.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFilelistAggree",
+          "method": "GET",
+          "url": "/contractFile/listAggree",
+          "interface_name": "投资协议数据表列表",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 823,
+          "component_files": [
+            "src/views/businessView/projInveSituation/voteForm.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFileAfterDetail",
+          "method": "GET",
+          "url": "/contractFile/afterDetail/{param}",
+          "interface_name": "获取项目合同文件信息详情",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 865,
+          "component_files": [
+            "src/views/businessView/projInveSituation/voteForm.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "文件库",
+      "component_files": [],
+      "interfaces": []
+    }
+  ]
+}

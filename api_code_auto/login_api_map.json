@@ -1,0 +1,159 @@
+{
+  "scenario": "login",
+  "title": "登录页面接口清单",
+  "primary_module_name": "登录",
+  "notes": [
+    "登录页入口在当前 ei-view 中主要由 src/store/modules/user.js 和 src/permission.js 承接，实际登录页会跳转到 /uim-view/#/login。",
+    "登录/UIM 认证端点在当前 HZZB 后端源码中没有对应 controller 时，使用前端 API 函数和注释维护固定接口名；能匹配到后端 @ApiOperation(value) 的端点仍优先使用后端接口名。",
+    "动态权限接口 getAction(url) 按登录初始化中真实使用的 /service/getUserFuncPerm 归入登录模块。"
+  ],
+  "entry_files": [
+    "src/api/user.js",
+    "src/store/modules/user.js",
+    "src/permission.js",
+    "src/api/ei-web/common.js"
+  ],
+  "modules": [
+    {
+      "module_name": "登录",
+      "component_files": [
+        "src/api/user.js",
+        "src/store/modules/user.js",
+        "src/permission.js",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "getRsa",
+          "method": "POST",
+          "url": "/rsa",
+          "interface_name": "获取公钥",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 65,
+          "component_files": [
+            "src/api/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "login",
+          "method": "POST",
+          "url": "/user/login",
+          "interface_name": "用户登录",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 3,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "checkLoginOa",
+          "method": "POST",
+          "url": "/doLoginOA",
+          "interface_name": "OA单点登录",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 89,
+          "component_files": [
+            "src/permission.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getLinkById",
+          "method": "GET",
+          "url": "/oapush/getLinkById",
+          "interface_name": "获取OA推送链接",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 97,
+          "component_files": [
+            "src/permission.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getPassport",
+          "method": "GET",
+          "url": "/getLastUserInfo",
+          "interface_name": "获取当前登录用户信息",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 10,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getFileUrlById",
+          "method": "GET",
+          "url": "/attach/getFileUrlById",
+          "interface_name": "获取头像文件地址",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 18,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getAction",
+          "method": "GET",
+          "url": "/service/getUserFuncPerm",
+          "interface_name": "获取用户功能权限",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 25,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getUserButtonPermissions",
+          "method": "GET",
+          "url": "/proj/getUserButtonPermissions",
+          "interface_name": "登录后获取用户按钮功能权限",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 154,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getBtns",
+          "method": "POST",
+          "url": "/process/configuration",
+          "interface_name": "流程开启配置",
+          "module_name": "流程中处理接口",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 172,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "logout",
+          "method": "POST",
+          "url": "/user/logout",
+          "interface_name": "用户退出登录",
+          "module_name": "",
+          "api_file": "src/api/user.js",
+          "api_line": 57,
+          "component_files": [
+            "src/store/modules/user.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    }
+  ]
+}

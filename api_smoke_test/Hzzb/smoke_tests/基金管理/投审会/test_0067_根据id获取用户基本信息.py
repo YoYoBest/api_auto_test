@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""
+自动生成的接口冒烟测试。
+
+接口：根据id获取用户基本信息
+方法：GET
+路径：/getLastUserInfo
+来源：src/api/user.js:10
+"""
+
+from pathlib import Path
+import sys
+
+
+for parent in Path(__file__).resolve().parents:
+    if (parent / "smoke_client.py").exists():
+        sys.path.insert(0, str(parent))
+        break
+
+from smoke_client import run_smoke
+
+
+CASE = {'name': '根据id获取用户基本信息',
+ 'method': 'GET',
+ 'path': '/getLastUserInfo',
+ 'description': '接口名：根据id获取用户基本信息 | 函数：getPassport | API文件：src/api/user.js:10 | '
+                '来源组件：src/views/fundPlat/fundInveVoteCommittee/components/update.vue、src/views/fundPlat/fundInveVoteCommittee/components/updatedetail.vue',
+ 'function': 'getPassport',
+ 'api_file': 'src/api/user.js:10',
+ 'component': 'src/views/fundPlat/fundInveVoteCommittee/components/update.vue、src/views/fundPlat/fundInveVoteCommittee/components/updatedetail.vue',
+ 'tags': ['基金详情', '投审会'],
+ 'source': 'all_api_map.md',
+ 'doc_line': 420,
+ 'destructive': False,
+ 'body': {}}
+
+
+def test_get_getlastuserinfo_id():
+    run_smoke(CASE)

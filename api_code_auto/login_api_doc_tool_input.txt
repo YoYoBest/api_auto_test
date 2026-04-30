@@ -1,0 +1,10 @@
+POST /rsa 登录 登录 获取公钥
+POST /user/login 登录 登录 用户登录
+POST /doLoginOA 登录 登录 OA单点登录
+GET /oapush/getLinkById 登录 登录 获取OA推送链接
+GET /getLastUserInfo 登录 登录 获取当前登录用户信息
+GET /attach/getFileUrlById 登录 登录 获取头像文件地址
+GET /service/getUserFuncPerm 登录 登录 获取用户功能权限
+GET /proj/getUserButtonPermissions 登录 登录 登录后获取用户按钮功能权限
+POST /process/configuration 登录 登录 流程开启配置
+POST /user/logout 登录 登录 用户退出登录

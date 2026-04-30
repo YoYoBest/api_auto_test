@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>接口文档一键整理器_SJH</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">API DOC RENAMER</p>
+          <h1>接口文档一键整理器_SJH</h1>
+          <p class="hero-text">
+            打开本地接口文件、上传截图或粘贴原始内容，自动识别有用接口、生成标准命名，并按模块输出 Markdown。
+          </p>
+        </div>
+        <div class="hero-note">
+          <span class="note-label">当前 MVP</span>
+          <p>支持 OpenAPI JSON、Postman Collection、Java Controller、接口文本清单，以及图片 OCR 与在线粘贴截图识别。</p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel controls">
+          <div class="panel-header">
+            <h2>输入源</h2>
+            <p>文件上传、图片上传/在线粘贴、目录选择、内容粘贴可混用。</p>
+            <p class="field-note">当前单文件/单次粘贴内容最多识别 100000 字，超出部分会自动截断。</p>
+          </div>
+
+          <label class="field">
+            <span>文件上传</span>
+            <input
+              id="fileInput"
+              type="file"
+              accept=".json,.txt,.java,.md,.yaml,.yml"
+              multiple
+            />
+          </label>
+
+          <div class="field">
+            <span>图片识别</span>
+            <input
+              id="imageInput"
+              type="file"
+              accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp"
+              multiple
+            />
+            <div
+              id="pasteImageZone"
+              class="paste-image-zone"
+              tabindex="0"
+              role="button"
+              aria-label="在线粘贴图片识别区域"
+            >
+              <strong>在线粘贴截图识别</strong>
+              <span>点击此区域后按 `Ctrl + V`，可直接粘贴截图进入 OCR 识别。</span>
+              <small id="pasteImageSummary">当前未粘贴图片</small>
+              <div id="pasteImagePreview" class="pasted-image-preview" hidden></div>
+            </div>
+            <small class="field-note">支持上传接口截图，或直接在线粘贴截图，自动 OCR 提取 GET/POST 与 URL 文本。</small>
+          </div>
+
+          <label class="field">
+            <span>源文件目录</span>
+            <input id="folderInput" type="file" multiple webkitdirectory directory />
+          </label>
+
+          <label class="field">
+            <span>来源类型</span>
+            <select id="sourceType">
+              <option value="auto">自动识别</option>
+              <option value="openapi">OpenAPI JSON</option>
+              <option value="postman">Postman Collection</option>
+              <option value="java">Java Controller</option>
+              <option value="markdown">Markdown 文档</option>
+              <option value="text">纯文本清单</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>过滤关键词</span>
+            <input
+              id="ignoreKeywords"
+              type="text"
+              placeholder="health,ping,test,mock,actuator,internal,debug"
+            />
+          </label>
+
+          <label class="field">
+            <span>粘贴原始内容</span>
+            <textarea
+              id="rawInput"
+              rows="10"
+              placeholder="支持粘贴 OpenAPI JSON、Java Controller，或 GET /path 描述 这类文本清单"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="analyzeButton" class="primary">一键转换</button>
+            <button id="sampleButton" class="secondary">载入示例</button>
+            <button id="resetButton" class="ghost">清空</button>
+          </div>
+
+          <div id="ocrStatus" class="ocr-status" hidden></div>
+
+          <div class="upload-list" id="uploadList">
+            <p class="upload-empty">尚未选择文件</p>
+          </div>
+        </section>
+
+        <section class="panel results">
+          <div class="panel-header">
+            <h2>转换结果</h2>
+            <p>先看识别结果，再复制或下载标准 Markdown。</p>
+          </div>
+
+          <div class="stats" id="stats">
+            <button
+              id="usefulStatButton"
+              type="button"
+              class="stat-card stat-card-button is-active"
+              data-stat-view="useful"
+            >
+              <span>有用接口</span>
+              <strong id="usefulCount">0</strong>
+              <small class="stat-tip">点击查看详情</small>
+            </button>
+            <button
+              id="filteredStatButton"
+              type="button"
+              class="stat-card stat-card-button"
+              data-stat-view="filtered"
+            >
+              <span>过滤接口</span>
+              <strong id="filteredCount">0</strong>
+              <small class="stat-tip">点击查看详情</small>
+            </button>
+            <button
+              id="moduleStatButton"
+              type="button"
+              class="stat-card stat-card-button"
+              data-stat-view="modules"
+            >
+              <span>一级模块</span>
+              <strong id="moduleCount">0</strong>
+              <small class="stat-tip">点击查看详情</small>
+            </button>
+          </div>
+
+          <div id="warnings" class="warnings" hidden></div>
+
+          <div class="result-actions">
+            <button id="copyButton" class="secondary" disabled>复制 Markdown</button>
+            <button id="downloadButton" class="secondary" disabled>下载 .md</button>
+          </div>
+
+          <div class="result-grid">
+            <section class="result-panel result-panel-list">
+              <div class="result-panel-header">
+                <h3 id="resultListTitle">有用接口详情</h3>
+                <p id="resultListHint">默认显示识别后的有用接口，点击上方数字切换详情。</p>
+              </div>
+              <div id="resultList" class="result-list">
+                <p class="empty-state">转换后会在这里显示接口清单。</p>
+              </div>
+            </section>
+
+            <section class="result-panel result-panel-markdown">
+              <div class="result-panel-header">
+                <h3>Markdown 预览</h3>
+                <p>符合你当前定义的章节结构</p>
+              </div>
+              <pre id="markdownOutput" class="markdown-output"># 等待转换</pre>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.4/dist/tesseract.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

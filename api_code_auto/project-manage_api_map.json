@@ -1,0 +1,298 @@
+{
+  "scenario": "project-manage",
+  "title": "ProjectManage 接口清单",
+  "primary_module_name": "项目管理",
+  "notes": [
+    "入口页来自 routerMap 里的 ProjectManage -> projPart/projList/tab。",
+    "一级模块归到项目管理；二级模块使用 el-tab-pane 的 label。",
+    "默认只统计 tab 对应页面组件里直接 import 的 src/api 接口，支持 @/api 和解析到 src/api 的相对路径导入，不递归其子组件。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/projPart/projList/tab.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "投前项目列表",
+      "component_files": [
+        "src/views/projPart/projList/index.vue",
+        "src/views/projPart/projList/card/index.vue",
+        "src/views/projPart/projList/Modify.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "preProjList",
+          "method": "POST",
+          "url": "/back/preProjList",
+          "interface_name": "投前项目列表",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/projPart/projList/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterFunderList",
+          "method": "POST",
+          "url": "/afterFunder/list",
+          "interface_name": "投后出资主体列表",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 50,
+          "component_files": [
+            "src/views/projPart/projList/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projDel",
+          "method": "DELETE",
+          "url": "/proj/delete/{param}",
+          "interface_name": "删除项目信息",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 110,
+          "component_files": [
+            "src/views/projPart/projList/card/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "updateProjStatus",
+          "method": "PUT",
+          "url": "/proj/updateProjStatus",
+          "interface_name": "更新项目状态",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 239,
+          "component_files": [
+            "src/views/projPart/projList/card/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveStop",
+          "method": "POST",
+          "url": "/projStop/save",
+          "interface_name": "保存基金注销详细信息",
+          "module_name": "基金注销接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 247,
+          "component_files": [
+            "src/views/projPart/projList/card/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "recoverStop",
+          "method": "POST",
+          "url": "/projStop/recover",
+          "interface_name": "暂缓恢复",
+          "module_name": "基金注销接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 255,
+          "component_files": [
+            "src/views/projPart/projList/card/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoSave",
+          "method": "POST",
+          "url": "/proj/addProj",
+          "interface_name": "项目新增/更新/申请入库",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 53,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoDetail",
+          "method": "GET",
+          "url": "/proj/detail/{param}",
+          "interface_name": "获取项目详情",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 62,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveEntBaseInfo",
+          "method": "POST",
+          "url": "/BPI/FUND/saveEntBaseInfo",
+          "interface_name": "保存企业详细信息",
+          "module_name": "企查查-同步企业信息接口",
+          "api_file": "src/api/jincai/fundPlat/apiServer.js",
+          "api_line": 339,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "selectGicsListInfo",
+          "method": "GET",
+          "url": "/commtGics/selectGicsListInfo",
+          "interface_name": "获取所属行业",
+          "module_name": "所属行业口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 760,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getCommTNewList",
+          "method": "GET",
+          "url": "/commTNew/getCommTNewList",
+          "interface_name": "查询战略性新兴产业",
+          "module_name": "战略性新兴产业",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 768,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "投后项目列表",
+      "component_files": [
+        "src/views/projPart/projList/enterprise.vue",
+        "src/views/projPart/projList/card1/index.vue",
+        "src/views/projPart/projList/Modify.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "projafterList",
+          "method": "POST",
+          "url": "/proj/afterList",
+          "interface_name": "企业维度列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 38,
+          "component_files": [
+            "src/views/projPart/projList/enterprise.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "afterFunderList",
+          "method": "POST",
+          "url": "/afterFunder/list",
+          "interface_name": "投后出资主体列表",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 50,
+          "component_files": [
+            "src/views/projPart/projList/enterprise.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoSave",
+          "method": "POST",
+          "url": "/proj/addProj",
+          "interface_name": "项目新增/更新/申请入库",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 53,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projInfoDetail",
+          "method": "GET",
+          "url": "/proj/detail/{param}",
+          "interface_name": "获取项目详情",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 62,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveEntBaseInfo",
+          "method": "POST",
+          "url": "/BPI/FUND/saveEntBaseInfo",
+          "interface_name": "保存企业详细信息",
+          "module_name": "企查查-同步企业信息接口",
+          "api_file": "src/api/jincai/fundPlat/apiServer.js",
+          "api_line": 339,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "selectGicsListInfo",
+          "method": "GET",
+          "url": "/commtGics/selectGicsListInfo",
+          "interface_name": "获取所属行业",
+          "module_name": "所属行业口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 760,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getCommTNewList",
+          "method": "GET",
+          "url": "/commTNew/getCommTNewList",
+          "interface_name": "查询战略性新兴产业",
+          "module_name": "战略性新兴产业",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 768,
+          "component_files": [
+            "src/views/projPart/projList/Modify.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    }
+  ]
+}

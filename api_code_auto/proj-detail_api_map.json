@@ -1,0 +1,2533 @@
+{
+  "scenario": "proj-detail",
+  "title": "投前管理详情接口清单",
+  "primary_module_name": "投前管理",
+  "notes": [
+    "页面入口来自 src/router 中的 /projDetail 路由，实际页面为 src/views/projPart/projDetail/index.vue。",
+    "一级模块归到投前管理；二级模块使用页面 Title/value-title。",
+    "仅统计标题模块下实际启用、且位于 src/views 下的组件文件里直接 import 的 src/api 接口，支持 @/api 和解析到 src/api 的相对路径导入。"
+  ],
+  "entry_files": [
+    "src/router/index.js",
+    "src/views/projPart/projDetail/index.vue"
+  ],
+  "modules": [
+    {
+      "module_name": "基本信息",
+      "component_files": [
+        "src/views/projPart/projInfo/index.vue",
+        "src/api/ei-web/projPart.js",
+        "src/api/mujijin/index.js",
+        "src/api/project/index.js",
+        "src/api/zijijin/index.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "addPoolApply",
+          "method": "POST",
+          "url": "/back/addPoolApply",
+          "interface_name": "资源池入库申请",
+          "module_name": "项目返投信息表接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 182,
+          "component_files": [
+            "src/views/projPart/projInfo/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfocashRegister",
+          "method": "GET",
+          "url": "/fundInfo/cashRegister/{param}",
+          "interface_name": "获取基金现金流登记详细信息",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 145,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfosaveCashRegister",
+          "method": "POST",
+          "url": "/fundInfo/saveCashRegister",
+          "interface_name": "基金现金流登记保存",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1763,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoList",
+          "method": "POST",
+          "url": "/fundInfo/list",
+          "interface_name": "基金信息列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 12,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "allFundList",
+          "method": "POST",
+          "url": "/fundInfo/allFundList",
+          "interface_name": "基金信息列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 21,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfocashRegisterList",
+          "method": "POST",
+          "url": "/fundInfo/cashRegisterList",
+          "interface_name": "基金现金流登记列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 28,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoSave",
+          "method": "POST",
+          "url": "/fundInfo/add",
+          "interface_name": "新增基金信息",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 71,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addSubFund",
+          "method": "POST",
+          "url": "/fundInfo/addSubFund",
+          "interface_name": "修改专项子基金",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 79,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoDetail",
+          "method": "GET",
+          "url": "/fundInfo/detail",
+          "interface_name": "获取基金信息详情",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 87,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoupdateStatus",
+          "method": "POST",
+          "url": "/fundInfo/updateStatus",
+          "interface_name": "更新基金状态",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 102,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundHeadInfo",
+          "method": "GET",
+          "url": "/fundInfo/getHeadInfo/{param}",
+          "interface_name": "获取基金头部信息",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 303,
+          "component_files": [
+            "src/api/mujijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundDelete",
+          "method": "DELETE",
+          "url": "/fundInfo/deleteInfo/{param}",
+          "interface_name": "删除基金",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/project/index.js",
+          "api_line": 262,
+          "component_files": [
+            "src/api/project/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoSubList",
+          "method": "POST",
+          "url": "/fundInfo/subList",
+          "interface_name": "子基金列表",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 11,
+          "component_files": [
+            "src/api/zijijin/index.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "childFundDetail",
+          "method": "GET",
+          "url": "/fundInfo/subDetail",
+          "interface_name": "获取基金信息详情",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 37,
+          "component_files": [
+            "src/api/zijijin/index.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目立项",
+      "component_files": [
+        "src/views/projPart/fundestablishment/index.vue",
+        "src/views/projPart/fundestablishment/components/update.vue",
+        "src/views/projPart/fundestablishment/components/updatedetail.vue",
+        "src/api/ei-web/common.js",
+        "src/api/ei-web/projAppInfo.js",
+        "src/api/jincai/fundPlat/apiServer.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "meetingDetailProjAppList",
+          "method": "POST",
+          "url": "/meetingDetail/projAppList",
+          "interface_name": "项目立项列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 157,
+          "component_files": [
+            "src/views/projPart/fundestablishment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailprojMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/projAppDetail/{param}",
+          "interface_name": "项目立项详情",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 171,
+          "component_files": [
+            "src/views/projPart/fundestablishment/index.vue",
+            "src/views/projPart/fundestablishment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailprojMeetingDelete",
+          "method": "DELETE",
+          "url": "/meetingDetail/delete/{param}",
+          "interface_name": "议案删除",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 177,
+          "component_files": [
+            "src/views/projPart/fundestablishment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpgetBaseInfo",
+          "method": "GET",
+          "url": "/backUp/getBaseInfo",
+          "interface_name": "返回基本信息",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 93,
+          "component_files": [
+            "src/views/projPart/fundestablishment/index.vue",
+            "src/views/projPart/fundestablishment/components/update.vue",
+            "src/views/projPart/fundestablishment/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "resultDetail",
+          "method": "GET",
+          "url": "/result/detailInfo",
+          "interface_name": "获取会议管理-会议结果-会议结果录入详情",
+          "module_name": "会议管理-会议结果-会议结果录入接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 244,
+          "component_files": [
+            "src/views/projPart/fundestablishment/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpsaveBaseInfo",
+          "method": "POST",
+          "url": "/backUp/saveBaseInfo",
+          "interface_name": "基本信息保存接口",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 78,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/update.vue",
+            "src/views/projPart/fundestablishment/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddProjApp",
+          "method": "POST",
+          "url": "/meetingDetail/addProjApp",
+          "interface_name": "新增项目立项",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 164,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailgenerateName",
+          "method": "GET",
+          "url": "/meetingDetail/generateName",
+          "interface_name": "会议案名称获取接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 58,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDetail",
+          "interface_name": "基金立项详情/预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 105,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddFundApp",
+          "method": "POST",
+          "url": "/meetingDetail/addFundApp",
+          "interface_name": "新增基金立项",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1188,
+          "component_files": [
+            "src/views/projPart/fundestablishment/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "projAppInfoUpdateFlow",
+          "method": "POST",
+          "url": "/projAppInfo/updateFlow",
+          "interface_name": "立项流程中更新",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 110,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detail",
+          "method": "GET",
+          "url": "/projAppInfo/detail/{param}",
+          "interface_name": "获取项目立项信息详情",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/ei-web/projAppInfo.js",
+          "api_line": 3,
+          "component_files": [
+            "src/api/ei-web/projAppInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "add",
+          "method": "POST",
+          "url": "/projAppInfo/add",
+          "interface_name": "新增项目立项信息",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/ei-web/projAppInfo.js",
+          "api_line": 10,
+          "component_files": [
+            "src/api/ei-web/projAppInfo.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "saveDecision",
+          "method": "POST",
+          "url": "/projAppInfo/appInfo/saveAppInfo",
+          "interface_name": "投资决策",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/jincai/fundPlat/apiServer.js",
+          "api_line": 273,
+          "component_files": [
+            "src/api/jincai/fundPlat/apiServer.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detailDecision",
+          "method": "POST",
+          "url": "/projAppInfo/appInfo/appInfoDetail",
+          "interface_name": "投资决策详情",
+          "module_name": "项目立项信息接口",
+          "api_file": "src/api/jincai/fundPlat/apiServer.js",
+          "api_line": 281,
+          "component_files": [
+            "src/api/jincai/fundPlat/apiServer.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目尽调",
+      "component_files": [
+        "src/views/projPart/investigate/index.vue",
+        "src/views/projPart/investigate/form.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "list",
+          "method": "POST",
+          "url": "/surveyPlan/list",
+          "interface_name": "项目尽调列表",
+          "module_name": "项目、基金尽调接口",
+          "api_file": "src/api/ei-web/surveyPlan.js",
+          "api_line": 3,
+          "component_files": [
+            "src/views/projPart/investigate/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "add",
+          "method": "POST",
+          "url": "/surveyPlan/add",
+          "interface_name": "项目尽调新增",
+          "module_name": "项目、基金尽调接口",
+          "api_file": "src/api/ei-web/surveyPlan.js",
+          "api_line": 18,
+          "component_files": [
+            "src/views/projPart/investigate/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "del",
+          "method": "DELETE",
+          "url": "/surveyPlan/delete/{param}",
+          "interface_name": "项目尽调删除",
+          "module_name": "项目、基金尽调接口",
+          "api_file": "src/api/ei-web/surveyPlan.js",
+          "api_line": 26,
+          "component_files": [
+            "src/views/projPart/investigate/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detail",
+          "method": "GET",
+          "url": "/surveyPlan/detail/{param}",
+          "interface_name": "获取项目尽调详情",
+          "module_name": "项目、基金尽调接口",
+          "api_file": "src/api/ei-web/surveyPlan.js",
+          "api_line": 11,
+          "component_files": [
+            "src/views/projPart/investigate/form.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "所属企业预审会",
+      "component_files": [
+        "src/views/projPart/projInveMeeting/index.vue",
+        "src/views/projPart/projInveMeeting/components/update.vue",
+        "src/views/projPart/projInveMeeting/components/updatedetail.vue",
+        "src/views/projPart/projInveMeeting/components/feedback.vue",
+        "src/api/ei-web/common.js",
+        "src/api/ei-web/fundDetail.js",
+        "src/api/ei-web/projPart.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDelete",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDelete",
+          "interface_name": "基金议案详情",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 384,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpgetBaseInfo",
+          "method": "GET",
+          "url": "/backUp/getBaseInfo",
+          "interface_name": "返回基本信息",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 93,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/index.vue",
+            "src/views/projPart/projInveMeeting/components/update.vue",
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue",
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailprojMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/projMeetingDetail",
+          "interface_name": "项目预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 111,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/index.vue",
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "resultDetail",
+          "method": "GET",
+          "url": "/result/detailInfo",
+          "interface_name": "获取会议管理-会议结果-会议结果录入详情",
+          "module_name": "会议管理-会议结果-会议结果录入接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 244,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpsaveBaseInfo",
+          "method": "POST",
+          "url": "/backUp/saveBaseInfo",
+          "interface_name": "基本信息保存接口",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 78,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "initMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/initMeetingDetail",
+          "interface_name": "基金预审会的最新审核的数据",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 117,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailgetDeptManager",
+          "method": "GET",
+          "url": "/meetingDetail/getDeptManager",
+          "interface_name": "获取当前登录人的部门总监",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1146,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddProjMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addProjMeeting",
+          "interface_name": "项目保存预审会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1160,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundInfoDetail",
+          "method": "GET",
+          "url": "/fundInfo/detail",
+          "interface_name": "获取基金信息详情",
+          "module_name": "基金基本信息表接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 87,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "inveDetaillist",
+          "method": "POST",
+          "url": "/inveDetail/list",
+          "interface_name": "列表",
+          "module_name": "接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 242,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailgenerateName",
+          "method": "GET",
+          "url": "/meetingDetail/generateName",
+          "interface_name": "会议案名称获取接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 58,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDetail",
+          "interface_name": "基金立项详情/预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 105,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "investMeetingdetail",
+          "method": "GET",
+          "url": "/investMeeting/detail",
+          "interface_name": "会议管理获取详情",
+          "module_name": "会议管理接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 192,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/updatedetail.vue",
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailriskDeatil",
+          "method": "GET",
+          "url": "/meetingDetail/riskDeatil",
+          "interface_name": "获取议案价值与风险判断表详情",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 157,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfinanceDeatil",
+          "method": "GET",
+          "url": "/meetingDetail/financeDeatil",
+          "interface_name": "获取财务信息",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 169,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailtermsDeatil",
+          "method": "GET",
+          "url": "/meetingDetail/termsDeatil",
+          "interface_name": "获取拟定主要条款信息",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 175,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailresultFeedBack",
+          "method": "POST",
+          "url": "/meetingDetail/resultFeedBack",
+          "interface_name": "基金投资决策结果反馈",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 237,
+          "component_files": [
+            "src/views/projPart/projInveMeeting/components/feedback.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addFundInvestmentMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addFundInvestmentMeeting",
+          "interface_name": "基金投委会",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 65,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "pageFundInvestmentMeeting",
+          "method": "GET",
+          "url": "/meetingDetail/pageFundInvestmentMeeting",
+          "interface_name": "基金投委会分页",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 73,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detailFundInvestmentMeeting",
+          "method": "GET",
+          "url": "/meetingDetail/detailFundInvestmentMeeting",
+          "interface_name": "基金投委会详情",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 81,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteFundInvestmentMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteFundInvestmentMeeting",
+          "interface_name": "删除基金投委会",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/fundDetail.js",
+          "api_line": 89,
+          "component_files": [
+            "src/api/ei-web/fundDetail.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addCpMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addPartyMeeting",
+          "interface_name": "保存党委会",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1037,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "partyMeetinglist",
+          "method": "GET",
+          "url": "/meetingDetail/partyMeetingPage",
+          "interface_name": "党委会分页",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1061,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detailPartyMeetResolution",
+          "method": "GET",
+          "url": "/meetingDetail/detailPartyMeetResolution",
+          "interface_name": "党委会详情",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1084,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddPreMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addPreMeeting",
+          "interface_name": "保存预审会",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1112,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailpreMeetinglist",
+          "method": "POST",
+          "url": "/meetingDetail/preMeetinglist",
+          "interface_name": "预审会列表",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1399,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetaildeletePreMeeting",
+          "method": "GET",
+          "url": "/meetingDetail/deletePreMeeting/{param}",
+          "interface_name": "删除预审会议",
+          "module_name": "预审会接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1406,
+          "component_files": [
+            "src/api/ei-web/projPart.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "专家评审",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "所属企业投决会",
+      "component_files": [
+        "src/views/projPart/projInveVoteMeeting/index.vue",
+        "src/views/projPart/projInveVoteMeeting/components/update.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDelete",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDelete",
+          "interface_name": "基金议案详情",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 384,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpgetBaseInfo",
+          "method": "GET",
+          "url": "/backUp/getBaseInfo",
+          "interface_name": "返回基本信息",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 93,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue",
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDetail",
+          "interface_name": "基金立项详情/预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 105,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "investMeetingdetail",
+          "method": "GET",
+          "url": "/investMeeting/detail",
+          "interface_name": "会议管理获取详情",
+          "module_name": "会议管理接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 192,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpsaveBaseInfo",
+          "method": "POST",
+          "url": "/backUp/saveBaseInfo",
+          "interface_name": "基本信息保存接口",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 78,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailprojMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/projMeetingDetail",
+          "interface_name": "项目预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 111,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "initMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/initMeetingDetail",
+          "interface_name": "基金预审会的最新审核的数据",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 117,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailgetDeptManager",
+          "method": "GET",
+          "url": "/meetingDetail/getDeptManager",
+          "interface_name": "获取当前登录人的部门总监",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1146,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddProjDecisionMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addProjDecisionMeeting",
+          "interface_name": "保存项目投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1167,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "所属企业党组织会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "所属企业总经办会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "所属企业董事会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "资本投审会",
+      "component_files": [
+        "src/views/projPart/projInveVoteMeeting/index.vue",
+        "src/views/projPart/projInveVoteMeeting/components/update.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDelete",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDelete",
+          "interface_name": "基金议案详情",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 384,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpgetBaseInfo",
+          "method": "GET",
+          "url": "/backUp/getBaseInfo",
+          "interface_name": "返回基本信息",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 93,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue",
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/fundMeetingDetail",
+          "interface_name": "基金立项详情/预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 105,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "investMeetingdetail",
+          "method": "GET",
+          "url": "/investMeeting/detail",
+          "interface_name": "会议管理获取详情",
+          "module_name": "会议管理接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 192,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "backUpsaveBaseInfo",
+          "method": "POST",
+          "url": "/backUp/saveBaseInfo",
+          "interface_name": "基本信息保存接口",
+          "module_name": "备份接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 78,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailprojMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/projMeetingDetail",
+          "interface_name": "项目预审会、投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 111,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "initMeetingDetail",
+          "method": "GET",
+          "url": "/meetingDetail/initMeetingDetail",
+          "interface_name": "基金预审会的最新审核的数据",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 117,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailgetDeptManager",
+          "method": "GET",
+          "url": "/meetingDetail/getDeptManager",
+          "interface_name": "获取当前登录人的部门总监",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1146,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailaddProjDecisionMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addProjDecisionMeeting",
+          "interface_name": "保存项目投决会",
+          "module_name": "议案接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1167,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/projPart/projInveVoteMeeting/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "资本党委会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "资本总经办会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "资本战略委员",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "资本董事会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "估值备案",
+      "component_files": [
+        "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+      ],
+      "interfaces": [
+        {
+          "function_name": "list",
+          "method": "POST",
+          "url": "/projValuationFiling/list",
+          "interface_name": "项目估值备案列表",
+          "module_name": "",
+          "api_file": "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java",
+          "api_line": 52,
+          "component_files": [
+            "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "detail",
+          "method": "GET",
+          "url": "/projValuationFiling/detail/{id}",
+          "interface_name": "获取项目估值备案详细信息",
+          "module_name": "",
+          "api_file": "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java",
+          "api_line": 72,
+          "component_files": [
+            "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "save",
+          "method": "POST",
+          "url": "/projValuationFiling/save",
+          "interface_name": "保存项目估值备案",
+          "module_name": "",
+          "api_file": "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java",
+          "api_line": 88,
+          "component_files": [
+            "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "update",
+          "method": "POST",
+          "url": "/projValuationFiling/update",
+          "interface_name": "更新项目估值备案",
+          "module_name": "",
+          "api_file": "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java",
+          "api_line": 117,
+          "component_files": [
+            "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "delete",
+          "method": "GET",
+          "url": "/projValuationFiling/delete/{id}",
+          "interface_name": "删除项目估值备案",
+          "module_name": "",
+          "api_file": "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java",
+          "api_line": 131,
+          "component_files": [
+            "D:/Auto_Testing/Project_Purvar/HZZB/ei-parent/ei-service/src/main/java/com/purvar/petou/ei/controller/TzTProjValuationFilingController.java"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "决策备案",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue",
+        "src/views/projPart/projAssetsRecord/index.vue",
+        "src/views/projPart/projAssetsRecord/components/form.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "assetsRecordList",
+          "method": "POST",
+          "url": "/assetsRecord/list",
+          "interface_name": "列表市国资委备案",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 736,
+          "component_files": [
+            "src/views/projPart/projAssetsRecord/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "assetsRecordDelete",
+          "method": "DELETE",
+          "url": "/assetsRecord/delete/{param}",
+          "interface_name": "删除",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 759,
+          "component_files": [
+            "src/views/projPart/projAssetsRecord/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "assetsRecordDetail",
+          "method": "GET",
+          "url": "/assetsRecord/detail/{param}",
+          "interface_name": "获取详情",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 744,
+          "component_files": [
+            "src/views/projPart/projAssetsRecord/components/form.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "assetsRecordSave",
+          "method": "POST",
+          "url": "/assetsRecord/save",
+          "interface_name": "保存",
+          "module_name": "接口",
+          "api_file": "src/api/ei-web/businessView.js",
+          "api_line": 751,
+          "component_files": [
+            "src/views/projPart/projAssetsRecord/components/form.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "基金投决会",
+      "component_files": [
+        "src/views/fundPlat/meetingCollection/index.vue",
+        "src/views/fundPlat/meetingCollection/components/update.vue"
+      ],
+      "interfaces": [
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue",
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "deleteAllMeeting",
+          "method": "DELETE",
+          "url": "/meetingDetail/deleteAllMeeting",
+          "interface_name": "删除会议",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 461,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAllMeeting",
+          "method": "POST",
+          "url": "/meetingDetail/addAllMeeting",
+          "interface_name": "会议公共接口线新增",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 453,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetail",
+          "method": "GET",
+          "url": "/investMeeting/meetingDetail",
+          "interface_name": "会议公共接口",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 468,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailfundMeetingList",
+          "method": "POST",
+          "url": "/meetingDetail/fundMeetingList",
+          "interface_name": "基金议案列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 128,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "meetingDetailProjList",
+          "method": "POST",
+          "url": "/meetingDetail/projMeetingList",
+          "interface_name": "项目预审会投决会列表",
+          "module_name": "议案接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 136,
+          "component_files": [
+            "src/views/fundPlat/meetingCollection/components/update.vue"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "协议签订",
+      "component_files": [
+        "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/index.vue",
+        "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/update.vue",
+        "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/restockModal.vue",
+        "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/hostoryList.vue",
+        "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/updateCopy.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "contractFilelistAggree",
+          "method": "GET",
+          "url": "/contractFile/listAggree",
+          "interface_name": "投资协议数据表列表",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 823,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/index.vue",
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/restockModal.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFiledeleteAggree",
+          "method": "DELETE",
+          "url": "/contractFile/deleteAggree/{param}",
+          "interface_name": "删除投资协议数据表",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 845,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFiledetail",
+          "method": "GET",
+          "url": "/contractFile/detail/{param}",
+          "interface_name": "获取项目合同文件信息详情",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 858,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/index.vue",
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getfundInfo",
+          "method": "POST",
+          "url": "/proj/funderList",
+          "interface_name": "项目出资主体列表",
+          "module_name": "投资信息接口接口",
+          "api_file": "src/api/ei-web/resourcePool.js",
+          "api_line": 43,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractFilegetCode",
+          "method": "GET",
+          "url": "/contractFile/getCode",
+          "interface_name": "获取协议编码",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 888,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "addAggree",
+          "method": "POST",
+          "url": "/contractFile/addAggree",
+          "interface_name": "新增投资协议",
+          "module_name": "项目合同文件信息接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 896,
+          "component_files": [
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/update.vue",
+            "src/views/fundPlat/tzzjjDetail/components/investmentAgreement/components/updateCopy.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "项目出资",
+      "component_files": [
+        "src/views/projPart/Contributions/index.vue",
+        "src/views/projPart/Contributions/components/update.vue",
+        "src/views/projPart/Contributions/components/updatedetail.vue",
+        "src/views/projPart/Contributions/components/Select.vue",
+        "src/api/ei-web/common.js"
+      ],
+      "interfaces": [
+        {
+          "function_name": "paymentlistProj",
+          "method": "POST",
+          "url": "/payment/listProj",
+          "interface_name": "基金投资支付列表",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 191,
+          "component_files": [
+            "src/views/projPart/Contributions/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentdelete",
+          "method": "DELETE",
+          "url": "/payment/delete/{param}",
+          "interface_name": "删除投资支付表（四合一）",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 390,
+          "component_files": [
+            "src/views/projPart/Contributions/index.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentdetailFund",
+          "method": "GET",
+          "url": "/payment/detailFund/{param}",
+          "interface_name": "基金/项目投资支付详情",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 99,
+          "component_files": [
+            "src/views/projPart/Contributions/index.vue",
+            "src/views/projPart/Contributions/components/update.vue",
+            "src/views/projPart/Contributions/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "contractInitDetail",
+          "method": "GET",
+          "url": "/payment/contractInitDetail",
+          "interface_name": "新增基金详情-出资初始化数据",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1209,
+          "component_files": [
+            "src/views/projPart/Contributions/index.vue",
+            "src/views/projPart/Contributions/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "allMeetingList",
+          "method": "GET",
+          "url": "/meetingDetail/allMeetingList",
+          "interface_name": "会议公共接分页",
+          "module_name": "议案接口",
+          "api_file": "src/api/mujijin/index.js",
+          "api_line": 445,
+          "component_files": [
+            "src/views/projPart/Contributions/index.vue",
+            "src/views/projPart/Contributions/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "inveDetaillist",
+          "method": "POST",
+          "url": "/inveDetail/list",
+          "interface_name": "列表",
+          "module_name": "接口",
+          "api_file": "src/api/zijijin/index.js",
+          "api_line": 242,
+          "component_files": [
+            "src/views/projPart/Contributions/components/update.vue",
+            "src/views/projPart/Contributions/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentaddProj",
+          "method": "POST",
+          "url": "/payment/addProj",
+          "interface_name": "投资支付新增",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1202,
+          "component_files": [
+            "src/views/projPart/Contributions/components/update.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "bankList",
+          "method": "POST",
+          "url": "/bank/list",
+          "interface_name": "银行信息表列表",
+          "module_name": "银行信息表接口",
+          "api_file": "src/api/ei-web/accountInfo.js",
+          "api_line": 3,
+          "component_files": [
+            "src/views/projPart/Contributions/components/update.vue",
+            "src/views/projPart/Contributions/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "fundMcInfoList",
+          "method": "POST",
+          "url": "/fundMcInfoList",
+          "interface_name": "基金管理人列表",
+          "module_name": "基金管理人接口",
+          "api_file": "src/api/ei-web/McInfo.js",
+          "api_line": 20,
+          "component_files": [
+            "src/views/projPart/Contributions/components/update.vue",
+            "src/views/projPart/Contributions/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "paymentaddFund",
+          "method": "POST",
+          "url": "/payment/addFund",
+          "interface_name": "投资支付新增",
+          "module_name": "投资支付表（四合一）接口",
+          "api_file": "src/api/ei-web/projPart.js",
+          "api_line": 1195,
+          "component_files": [
+            "src/views/projPart/Contributions/components/updatedetail.vue"
+          ],
+          "modal_title": ""
+        },
+        {
+          "function_name": "getInveIds",
+          "method": "GET",
+          "url": "/projectPC/getInveIds",
+          "interface_name": "根据管理平台，get出资主体",
+          "module_name": "",
+          "api_file": "src/api/ei-web/common.js",
+          "api_line": 68,
+          "component_files": [
+            "src/api/ei-web/common.js"
+          ],
+          "modal_title": ""
+        }
+      ]
+    },
+    {
+      "module_name": "文件库",
+      "component_files": [],
+      "interfaces": []
+    }
+  ]
+}

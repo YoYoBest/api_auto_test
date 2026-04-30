@@ -1,0 +1,7 @@
+interface:
+  display_name: "接口文档整理器"
+  short_description: "整理 OpenAPI、Postman、Java Controller、文本或 OCR 接口清单并输出 Markdown。"
+  default_prompt: "使用 $api-doc-organizer-sjh 维护或使用 D:/Auto_Testing/ai_skill_lib/API/api_doc_tool。优先复用 app.js 中现有的来源识别、接口解析、过滤、命名和 Markdown 导出逻辑，保持工具当前交互和输出结构。"
+
+policy:
+  allow_implicit_invocation: true

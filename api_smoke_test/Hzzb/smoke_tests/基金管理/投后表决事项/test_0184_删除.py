@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""
+自动生成的接口冒烟测试。
+
+接口：删除
+方法：DELETE
+路径：/afterVote/fundDelete/${id}
+来源：src/api/ei-web/afterVote.js:73
+"""
+
+from pathlib import Path
+import sys
+
+
+for parent in Path(__file__).resolve().parents:
+    if (parent / "smoke_client.py").exists():
+        sys.path.insert(0, str(parent))
+        break
+
+from smoke_client import run_smoke
+
+
+CASE = {'name': '删除',
+ 'method': 'DELETE',
+ 'path': '/afterVote/fundDelete/${id}',
+ 'description': '接口名：删除 | 函数：fundDelete | API文件：src/api/ei-web/afterVote.js:73 | '
+                '来源组件：src/views/fundPlat/afterVote/index.vue',
+ 'function': 'fundDelete',
+ 'api_file': 'src/api/ei-web/afterVote.js:73',
+ 'component': 'src/views/fundPlat/afterVote/index.vue',
+ 'tags': ['基金详情', '投后表决事项'],
+ 'source': 'all_api_map.md',
+ 'doc_line': 1150,
+ 'destructive': True,
+ 'body': {}}
+
+
+def test_delete_aftervote_funddelete_id():
+    run_smoke(CASE)
