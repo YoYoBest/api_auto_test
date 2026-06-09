@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+api_smoke_test/Hzzb/allure-results/
+api_smoke_test/Hzzb/allure-report-latest/
+api_smoke_test/Hzzb/allure-report-single/
+api_smoke_test/Hzzb/test-reports/

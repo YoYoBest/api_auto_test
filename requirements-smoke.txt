@@ -1,0 +1,5 @@
+allure-pytest
+pycryptodome
+pytest
+python-dotenv
+requests
