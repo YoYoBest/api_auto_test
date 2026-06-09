@@ -24,9 +24,14 @@ pipeline {
             description: 'Optional email alert recipients. Separate multiple addresses with commas.'
         )
         password(
-            name: 'WECHAT_WEBHOOK_URL',
+            name: 'DINGTALK_WEBHOOK_URL',
             defaultValue: '',
-            description: 'WeCom robot webhook URL. Example: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...'
+            description: 'DingTalk robot webhook URL. Example: https://oapi.dingtalk.com/robot/send?access_token=...'
+        )
+        password(
+            name: 'DINGTALK_SECRET',
+            defaultValue: '',
+            description: 'Optional DingTalk robot secret for signed webhooks.'
         )
     }
 
@@ -180,58 +185,118 @@ String shOrBatStdout(Map args) {
 void notifyAlert(Map args) {
     def subject = args.subject
     def message = args.message
-    sendWechatAlert(subject, message)
+    sendDingTalkAlert(subject, message)
     sendEmailAlert(subject, message)
 }
 
-void sendWechatAlert(String subject, String message) {
-    def webhook = firstNonBlank(params.WECHAT_WEBHOOK_URL, env.WECHAT_WEBHOOK_URL, env.ALERT_WEBHOOK_URL)
+void sendDingTalkAlert(String subject, String message) {
+    def webhook = firstNonBlank(env.DINGTALK_WEBHOOK_URL, env.ALERT_WEBHOOK_URL)
     if (!webhook) {
-        echo 'WECHAT_WEBHOOK_URL is not configured; WeCom alert was skipped.'
+        echo 'DINGTALK_WEBHOOK_URL is not configured; DingTalk alert was skipped.'
         return
     }
 
+    def secret = firstNonBlank(env.DINGTALK_SECRET)
+    def targetWebhook = buildDingTalkWebhook(webhook, secret)
     def content = "### ${subject}\n${message}"
     def payload = groovy.json.JsonOutput.toJson([
         msgtype: 'markdown',
-        markdown: [content: content]
+        markdown: [
+            title: subject,
+            text: content
+        ]
     ])
 
     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
         if (isUnix()) {
-            def status = sh(
-                script: """set +x
-response=\$(curl -fsS -X POST -H 'Content-Type: application/json' --data '${shellQuote(payload)}' '${shellQuote(webhook)}')
-echo "\$response"
-echo "\$response" | grep -q '"errcode"[[:space:]]*:[[:space:]]*0'
-""",
-                returnStatus: true
-            )
+            def status = withEnv(["DINGTALK_WEBHOOK=${targetWebhook}", "DINGTALK_PAYLOAD=${payload}"]) {
+                sh(
+                    script: '''set +x
+response=$(curl -fsS -X POST -H 'Content-Type: application/json' --data "$DINGTALK_PAYLOAD" "$DINGTALK_WEBHOOK")
+echo "$response"
+echo "$response" | grep -q '"errcode"[[:space:]]*:[[:space:]]*0'
+''',
+                    returnStatus: true
+                )
+            }
             if (status != 0) {
-                error('WeCom alert failed. Check WECHAT_WEBHOOK_URL and robot permissions.')
+                error('DingTalk alert failed. Check DINGTALK_WEBHOOK_URL, DINGTALK_SECRET, and robot security settings.')
             }
         } else {
-            def status = powershell(
-                script: """
-                    \$ErrorActionPreference = 'Stop'
-                    \$payload = @'
-${payload}
-'@
-                    \$webhook = @'
-${webhook}
-'@
-                    \$response = Invoke-RestMethod -Uri \$webhook -Method Post -ContentType 'application/json' -Body \$payload
-                    \$response | ConvertTo-Json -Compress
-                    if (\$response.errcode -ne 0) {
-                        throw "WeCom alert failed: \$($response.errmsg)"
+            def status = withEnv(["DINGTALK_WEBHOOK=${targetWebhook}", "DINGTALK_PAYLOAD=${payload}"]) {
+                powershell(
+                    script: '''
+                    $ErrorActionPreference = 'Stop'
+                    $response = Invoke-RestMethod -Uri $env:DINGTALK_WEBHOOK -Method Post -ContentType 'application/json' -Body $env:DINGTALK_PAYLOAD
+                    $response | ConvertTo-Json -Compress
+                    if ($response.errcode -ne 0) {
+                        throw "DingTalk alert failed: $($response.errmsg)"
                     }
-                """,
-                returnStatus: true
-            )
+''',
+                    returnStatus: true
+                )
+            }
             if (status != 0) {
-                error('WeCom alert failed. Check WECHAT_WEBHOOK_URL and robot permissions.')
+                error('DingTalk alert failed. Check DINGTALK_WEBHOOK_URL, DINGTALK_SECRET, and robot security settings.')
             }
         }
+    }
+}
+
+String buildDingTalkWebhook(String webhook, String secret) {
+    if (!secret) {
+        return webhook
+    }
+
+    return withEnv(["DINGTALK_WEBHOOK_TO_SIGN=${webhook}", "DINGTALK_SECRET_TO_SIGN=${secret}"]) {
+        if (isUnix()) {
+            return sh(
+                script: '''set +x
+PYTHON_BIN=python3
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+    PYTHON_BIN=python
+fi
+"$PYTHON_BIN" - <<'PY'
+import base64
+import hashlib
+import hmac
+import os
+import time
+import urllib.parse
+
+webhook = os.environ['DINGTALK_WEBHOOK_TO_SIGN']
+secret = os.environ['DINGTALK_SECRET_TO_SIGN']
+timestamp = str(round(time.time() * 1000))
+string_to_sign = f'{timestamp}\\n{secret}'
+digest = hmac.new(
+    secret.encode('utf-8'),
+    string_to_sign.encode('utf-8'),
+    digestmod=hashlib.sha256,
+).digest()
+sign = urllib.parse.quote_plus(base64.b64encode(digest).decode('utf-8'))
+separator = '&' if '?' in webhook else '?'
+print(f'{webhook}{separator}timestamp={timestamp}&sign={sign}')
+PY
+''',
+                returnStdout: true
+            ).trim()
+        }
+
+        return powershell(
+            script: '''
+                $ErrorActionPreference = 'Stop'
+                $webhook = $env:DINGTALK_WEBHOOK_TO_SIGN
+                $secret = $env:DINGTALK_SECRET_TO_SIGN
+                $timestamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+                $stringToSign = "$timestamp`n$secret"
+                $hmac = [System.Security.Cryptography.HMACSHA256]::new([Text.Encoding]::UTF8.GetBytes($secret))
+                $sign = [Convert]::ToBase64String($hmac.ComputeHash([Text.Encoding]::UTF8.GetBytes($stringToSign)))
+                $encodedSign = [System.Uri]::EscapeDataString($sign)
+                $separator = if ($webhook.Contains('?')) { '&' } else { '?' }
+                Write-Output "${webhook}${separator}timestamp=${timestamp}&sign=${encodedSign}"
+''',
+            returnStdout: true
+        ).trim()
     }
 }
 
@@ -258,8 +323,4 @@ String firstNonBlank(Object... values) {
         }
     }
     return ''
-}
-
-String shellQuote(String value) {
-    return value.replace("'", "'\"'\"'")
 }
