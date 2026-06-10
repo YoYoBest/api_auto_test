@@ -38,6 +38,11 @@ pipeline {
             defaultValue: '\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66',
             description: 'Keyword text required by DingTalk robot security settings.'
         )
+        string(
+            name: 'JENKINS_PUBLIC_URL',
+            defaultValue: '',
+            description: 'Optional public Jenkins root URL fallback. Leave blank to auto-detect a non-localhost URL.'
+        )
     }
 
     environment {
@@ -70,6 +75,7 @@ pipeline {
             }
             steps {
                 script {
+                    def buildUrl = publicBuildUrl()
                     notifyAlert(
                         subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Test Alert: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                         message: """\u6267\u884c\u6210\u529f\uff0c\u63a5\u53e3\u65e0\u62a5\u9519\u3002
@@ -77,7 +83,8 @@ pipeline {
 Job: ${env.JOB_NAME}
 Build: #${env.BUILD_NUMBER}
 Commit: ${env.GIT_COMMIT_SHORT ?: 'unknown'}
-URL: ${env.BUILD_URL}
+URL: ${buildUrl}
+Allure: ${publicAllureUrl(buildUrl)}
 """
                     )
                 }
@@ -160,12 +167,14 @@ URL: ${env.BUILD_URL}
         success {
             echo "API smoke success: ${env.JOB_NAME} #${env.BUILD_NUMBER} (${env.GIT_COMMIT_SHORT})"
             script {
+                def buildUrl = publicBuildUrl()
                 def message = """\u6267\u884c\u6210\u529f\uff0c\u63a5\u53e3\u65e0\u62a5\u9519\u3002
 
 Job: ${env.JOB_NAME}
 Build: #${env.BUILD_NUMBER}
 Commit: ${env.GIT_COMMIT_SHORT ?: 'unknown'}
-URL: ${env.BUILD_URL}
+URL: ${buildUrl}
+Allure: ${publicAllureUrl(buildUrl)}
 """
                 notifyAlert(
                     subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
@@ -175,12 +184,14 @@ URL: ${env.BUILD_URL}
         }
         failure {
             script {
+                def buildUrl = publicBuildUrl()
                 def message = """API smoke tests failed.
 
 Job: ${env.JOB_NAME}
 Build: #${env.BUILD_NUMBER}
 Commit: ${env.GIT_COMMIT_SHORT ?: 'unknown'}
-URL: ${env.BUILD_URL}
+URL: ${buildUrl}
+Allure: ${publicAllureUrl(buildUrl)}
 
 Please check the Jenkins console log, JUnit results, and Allure report.
 """
@@ -191,6 +202,219 @@ Please check the Jenkins console log, JUnit results, and Allure report.
             }
         }
     }
+}
+
+String publicBuildUrl() {
+    return toPublicJenkinsUrl(env.BUILD_URL)
+}
+
+String publicAllureUrl(String buildUrl) {
+    if (!buildUrl) {
+        return ''
+    }
+    return buildUrl.endsWith('/') ? "${buildUrl}allure/" : "${buildUrl}/allure/"
+}
+
+String toPublicJenkinsUrl(String url) {
+    def originalUrl = url?.trim()
+    if (!originalUrl) {
+        return ''
+    }
+
+    def originalBaseUrl = rootUrlOf(originalUrl)
+    def publicBaseUrl = resolvePublicJenkinsBaseUrl(originalUrl)
+    if (!publicBaseUrl) {
+        return originalUrl
+    }
+
+    if (originalBaseUrl && originalUrl.startsWith(originalBaseUrl)) {
+        return normalizeRootUrl(publicBaseUrl) + originalUrl.substring(originalBaseUrl.length())
+    }
+
+    return originalUrl
+}
+
+String resolvePublicJenkinsBaseUrl(String buildUrl) {
+    def configuredUrl = normalizeRootUrl(firstNonBlank(env.JENKINS_PUBLIC_URL, env.PUBLIC_JENKINS_URL))
+    if (configuredUrl) {
+        echo "Using configured public Jenkins URL: ${configuredUrl}"
+        return configuredUrl
+    }
+
+    def buildBaseUrl = normalizeRootUrl(rootUrlOf(buildUrl))
+    if (isUsablePublicJenkinsUrl(buildBaseUrl)) {
+        return buildBaseUrl
+    }
+
+    def jenkinsUrl = normalizeRootUrl(firstNonBlank(env.JENKINS_URL))
+    if (isUsablePublicJenkinsUrl(jenkinsUrl)) {
+        return jenkinsUrl
+    }
+
+    def detectedIp = detectLocalIPv4()
+    if (detectedIp) {
+        def detectedUrl = rootUrlWithHost(buildUrl, detectedIp)
+        echo "Detected public Jenkins URL: ${detectedUrl}"
+        return detectedUrl
+    }
+
+    echo 'No non-localhost Jenkins URL could be auto-detected; keeping the original Jenkins build URL.'
+    return buildBaseUrl
+}
+
+String detectLocalIPv4() {
+    def candidates = []
+    candidates.addAll(localIPv4sFromCommand())
+
+    def seen = []
+    for (candidate in candidates) {
+        def ip = candidate?.toString()?.trim()
+        if (!ip || seen.contains(ip)) {
+            continue
+        }
+        seen.add(ip)
+        if (isUsablePublicIPv4(ip)) {
+            return ip
+        }
+        echo "Ignoring non-public Jenkins notification IP candidate: ${ip}"
+    }
+
+    return ''
+}
+
+List<String> localIPv4sFromCommand() {
+    def output = ''
+    try {
+        output = shOrBatStdout(
+            unixScript: '''
+                (
+                    hostname -I 2>/dev/null || true
+                    ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 || true
+                    ifconfig 2>/dev/null | awk '/inet / {print $2}' || true
+                ) | tr ' ' '\\n' | awk 'NF && !seen[$0]++'
+            ''',
+            windowsScript: 'ipconfig'
+        )
+    } catch (Throwable error) {
+        echo "Command IPv4 detection failed: ${error.getMessage()}"
+    }
+
+    def ips = []
+    def matcher = output =~ /\b(?:\d{1,3}\.){3}\d{1,3}\b/
+    matcher.each { match ->
+        ips.add(match.toString())
+    }
+    return ips
+}
+
+Boolean isUsablePublicJenkinsUrl(String url) {
+    def host = hostOf(url)
+    if (!host) {
+        return false
+    }
+
+    def normalizedHost = host.toLowerCase()
+    if (normalizedHost == 'localhost' || normalizedHost == '0.0.0.0' || normalizedHost == '::1') {
+        return false
+    }
+    if (normalizedHost.endsWith('.docker.internal')) {
+        return false
+    }
+    if (isIPv4(normalizedHost)) {
+        return isUsablePublicIPv4(normalizedHost)
+    }
+    return true
+}
+
+Boolean isUsablePublicIPv4(String ip) {
+    if (!isIPv4(ip)) {
+        return false
+    }
+
+    def parts = ip.tokenize('.').collect { it as int }
+    if (parts[0] == 0 || parts[0] == 127 || parts[0] >= 224) {
+        return false
+    }
+    if (parts[0] == 169 && parts[1] == 254) {
+        return false
+    }
+    if (isRunningInDocker() && isLikelyDockerOnlyIPv4(parts)) {
+        return false
+    }
+    return true
+}
+
+Boolean isLikelyDockerOnlyIPv4(List<Integer> parts) {
+    if (parts[0] == 172 && parts[1] == 17) {
+        return true
+    }
+    if (parts[0] == 192 && parts[1] == 168 && parts[2] == 65) {
+        return true
+    }
+    return false
+}
+
+Boolean isRunningInDocker() {
+    if (!isUnix()) {
+        return false
+    }
+    return sh(script: 'test -f /.dockerenv', returnStatus: true) == 0
+}
+
+Boolean isIPv4(String value) {
+    def matcher = value =~ /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/
+    if (!matcher.matches()) {
+        return false
+    }
+    for (part in value.tokenize('.')) {
+        def number = part as int
+        if (number < 0 || number > 255) {
+            return false
+        }
+    }
+    return true
+}
+
+String rootUrlWithHost(String sourceUrl, String host) {
+    def parts = urlPartsOf(sourceUrl)
+    def scheme = firstNonBlank(parts.scheme, 'http')
+    def portPart = parts.port ? ":${parts.port}" : ''
+    return "${scheme}://${host}${portPart}/"
+}
+
+String rootUrlOf(String url) {
+    def parts = urlPartsOf(url)
+    if (!parts.scheme || !parts.host) {
+        return ''
+    }
+
+    def portPart = parts.port ? ":${parts.port}" : ''
+    return "${parts.scheme}://${parts.host}${portPart}/"
+}
+
+String hostOf(String url) {
+    return urlPartsOf(url).host ?: ''
+}
+
+Map urlPartsOf(String url) {
+    def matcher = (url ?: '') =~ /^([A-Za-z][A-Za-z0-9+.-]*):\/\/([^\/:]+)(?::(\d+))?(?:\/.*)?$/
+    if (!matcher.matches()) {
+        return [scheme: '', host: '', port: '']
+    }
+
+    return [
+        scheme: matcher[0][1],
+        host: matcher[0][2],
+        port: matcher[0][3] ?: ''
+    ]
+}
+
+String normalizeRootUrl(String url) {
+    def text = url?.trim()
+    if (!text) {
+        return ''
+    }
+    return text.endsWith('/') ? text : "${text}/"
 }
 
 String shOrBatStdout(Map args) {
