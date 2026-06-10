@@ -204,11 +204,12 @@ void sendDingTalkAlert(String subject, String message) {
     def secret = firstNonBlank(env.DINGTALK_SECRET)
     def targetWebhook = buildDingTalkWebhook(webhook, secret)
     def keyword = firstNonBlank(env.DINGTALK_KEYWORD, '接口自动化告警 API Jenkins HZZB 冒烟测试')
-    def content = "${keyword}\n\n### ${subject}\n${message}"
+    def title = "${keyword} ${subject}"
+    def content = "### ${title}\n${message}"
     def payload = groovy.json.JsonOutput.toJson([
         msgtype: 'markdown',
         markdown: [
-            title: subject,
+            title: title,
             text: content
         ]
     ])
