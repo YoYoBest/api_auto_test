@@ -33,6 +33,11 @@ pipeline {
             defaultValue: '',
             description: 'Optional DingTalk robot secret for signed webhooks.'
         )
+        string(
+            name: 'DINGTALK_KEYWORD',
+            defaultValue: '接口自动化告警 API Jenkins HZZB 冒烟测试',
+            description: 'Keyword text required by DingTalk robot security settings.'
+        )
     }
 
     environment {
@@ -198,7 +203,8 @@ void sendDingTalkAlert(String subject, String message) {
 
     def secret = firstNonBlank(env.DINGTALK_SECRET)
     def targetWebhook = buildDingTalkWebhook(webhook, secret)
-    def content = "### ${subject}\n${message}"
+    def keyword = firstNonBlank(env.DINGTALK_KEYWORD, '接口自动化告警 API Jenkins HZZB 冒烟测试')
+    def content = "${keyword}\n\n### ${subject}\n${message}"
     def payload = groovy.json.JsonOutput.toJson([
         msgtype: 'markdown',
         markdown: [
@@ -209,7 +215,7 @@ void sendDingTalkAlert(String subject, String message) {
 
     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
         if (isUnix()) {
-            def status = withEnv(["DINGTALK_WEBHOOK=${targetWebhook}", "DINGTALK_PAYLOAD=${payload}"]) {
+            def status = withEnv(['DINGTALK_WEBHOOK=' + targetWebhook, 'DINGTALK_PAYLOAD=' + payload]) {
                 sh(
                     script: '''set +x
 response=$(curl -fsS -X POST -H 'Content-Type: application/json' --data "$DINGTALK_PAYLOAD" "$DINGTALK_WEBHOOK")
@@ -223,7 +229,7 @@ echo "$response" | grep -q '"errcode"[[:space:]]*:[[:space:]]*0'
                 error('DingTalk alert failed. Check DINGTALK_WEBHOOK_URL, DINGTALK_SECRET, and robot security settings.')
             }
         } else {
-            def status = withEnv(["DINGTALK_WEBHOOK=${targetWebhook}", "DINGTALK_PAYLOAD=${payload}"]) {
+            def status = withEnv(['DINGTALK_WEBHOOK=' + targetWebhook, 'DINGTALK_PAYLOAD=' + payload]) {
                 powershell(
                     script: '''
                     $ErrorActionPreference = 'Stop'
@@ -248,7 +254,7 @@ String buildDingTalkWebhook(String webhook, String secret) {
         return webhook
     }
 
-    return withEnv(["DINGTALK_WEBHOOK_TO_SIGN=${webhook}", "DINGTALK_SECRET_TO_SIGN=${secret}"]) {
+    return withEnv(['DINGTALK_WEBHOOK_TO_SIGN=' + webhook, 'DINGTALK_SECRET_TO_SIGN=' + secret]) {
         if (isUnix()) {
             return sh(
                 script: '''set +x
