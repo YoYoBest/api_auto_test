@@ -77,7 +77,7 @@ pipeline {
                 script {
                     def buildUrl = publicBuildUrl()
                     notifyAlert(
-                        subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Test Alert: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                        subject: "API Smoke Test Alert: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                         message: """\u6267\u884c\u6210\u529f\uff0c\u63a5\u53e3\u65e0\u62a5\u9519\u3002
 
 Job: ${env.JOB_NAME}
@@ -177,7 +177,7 @@ URL: ${buildUrl}
 Allure: ${publicAllureUrl(buildUrl)}
 """
                 notifyAlert(
-                    subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                    subject: "API Smoke Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                     message: message
                 )
             }
@@ -441,8 +441,8 @@ void sendDingTalkAlert(String subject, String message) {
     def secret = firstNonBlank(env.DINGTALK_SECRET)
     def targetWebhook = buildDingTalkWebhook(webhook, secret)
     def keyword = firstNonBlank(env.DINGTALK_KEYWORD, '\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66')
-    def title = "${keyword} ${subject}"
-    def content = "### ${title}\n${message}"
+    def title = "${keyword} ${stripLeadingKeyword(subject, keyword)}"
+    def content = "### ${title}\n${toDingTalkMarkdownLines(message)}"
     def payload = groovy.json.JsonOutput.toJson([
         msgtype: 'markdown',
         markdown: [
@@ -485,6 +485,24 @@ echo "$response" | grep -q '"errcode"[[:space:]]*:[[:space:]]*0'
             }
         }
     }
+}
+
+String stripLeadingKeyword(String text, String keyword) {
+    def value = text?.trim() ?: ''
+    def prefix = keyword?.trim() ?: ''
+    if (prefix && value.startsWith(prefix)) {
+        return value.substring(prefix.length()).trim()
+    }
+    return value
+}
+
+String toDingTalkMarkdownLines(String message) {
+    return (message ?: '')
+        .stripIndent()
+        .trim()
+        .readLines()
+        .collect { line -> line.trim() ? "${line}  " : '' }
+        .join('\n')
 }
 
 String buildDingTalkWebhook(String webhook, String secret) {
