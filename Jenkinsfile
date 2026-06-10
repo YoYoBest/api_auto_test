@@ -35,7 +35,7 @@ pipeline {
         )
         string(
             name: 'DINGTALK_KEYWORD',
-            defaultValue: '接口自动化告警 API Jenkins HZZB 冒烟测试',
+            defaultValue: '\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66',
             description: 'Keyword text required by DingTalk robot security settings.'
         )
     }
@@ -71,8 +71,8 @@ pipeline {
             steps {
                 script {
                     notifyAlert(
-                        subject: "API Smoke Test Alert: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                        message: """This is a Jenkins API smoke test alert.
+                        subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Test Alert: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                        message: """\u6267\u884c\u6210\u529f\uff0c\u63a5\u53e3\u65e0\u62a5\u9519\u3002
 
 Job: ${env.JOB_NAME}
 Build: #${env.BUILD_NUMBER}
@@ -159,6 +159,19 @@ URL: ${env.BUILD_URL}
     post {
         success {
             echo "API smoke success: ${env.JOB_NAME} #${env.BUILD_NUMBER} (${env.GIT_COMMIT_SHORT})"
+            script {
+                def message = """\u6267\u884c\u6210\u529f\uff0c\u63a5\u53e3\u65e0\u62a5\u9519\u3002
+
+Job: ${env.JOB_NAME}
+Build: #${env.BUILD_NUMBER}
+Commit: ${env.GIT_COMMIT_SHORT ?: 'unknown'}
+URL: ${env.BUILD_URL}
+"""
+                notifyAlert(
+                    subject: "\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66 API Smoke Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                    message: message
+                )
+            }
         }
         failure {
             script {
@@ -203,7 +216,7 @@ void sendDingTalkAlert(String subject, String message) {
 
     def secret = firstNonBlank(env.DINGTALK_SECRET)
     def targetWebhook = buildDingTalkWebhook(webhook, secret)
-    def keyword = firstNonBlank(env.DINGTALK_KEYWORD, '接口自动化告警 API Jenkins HZZB 冒烟测试')
+    def keyword = firstNonBlank(env.DINGTALK_KEYWORD, '\u63a5\u53e3\u81ea\u52a8\u5316\u544a\u8b66')
     def title = "${keyword} ${subject}"
     def content = "### ${title}\n${message}"
     def payload = groovy.json.JsonOutput.toJson([
